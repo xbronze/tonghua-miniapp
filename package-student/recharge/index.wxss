@@ -1,0 +1,3 @@
+/* 充值档位选中态 */
+.tier { border: 4rpx solid transparent; }
+.tier-active { border-color: var(--th-primary); background: var(--th-primary-bg); }

@@ -1,0 +1,46 @@
+<!-- 渐变头部（自定义导航） -->
+<view class="grad-head" style="padding-bottom: 80rpx;">
+  <view style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-row">我的预约</view>
+  </view>
+</view>
+
+<!-- 分组 tabs 上叠渐变头 -->
+<view class="page-inner" style="margin-top: -56rpx;">
+  <!-- 分组 tab -->
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab {{active === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="switchTab"
+    >{{item.text}}</view>
+  </view>
+
+  <!-- 预约卡片 -->
+  <view wx:for="{{list}}" wx:key="id" class="card" bindtap="goDetail">
+    <view class="row between">
+      <view style="font-weight: 600;">{{item.courseName}}</view>
+      <text class="tag {{item.statusInfo.cls}}">{{item.statusInfo.text}}</text>
+    </view>
+    <view class="sub">{{item.dateText}} {{item.timeText}}</view>
+    <view class="sub">上课人：{{item.relatedName || '本人'}} · {{item.assetTypeText}}</view>
+    <view class="row" style="margin-top: 24rpx; justify-content: flex-end;">
+      <view
+        wx:if="{{item.status === 'BOOKED'}}"
+        class="btn-ghost btn-sm"
+        style="margin-right: 16rpx;"
+        catchtap="showCode"
+      >出示核销码</view>
+      <view
+        wx:if="{{item.status === 'BOOKED'}}"
+        class="btn-ghost btn-sm"
+        catchtap="cancel"
+        data-id="{{item.id}}"
+      >取消预约</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!list.length}}" class="empty">暂无预约</view>
+</view>

@@ -1,0 +1,51 @@
+<view class="page">
+  <!-- 分销概览 -->
+  <view wx:if="{{summary}}" class="card" style="background: var(--th-primary); color: #fff;">
+    <view class="row between">
+      <view>
+        <view style="font-size: 24rpx; opacity: 0.8;">可提现佣金（元）</view>
+        <view style="font-size: 48rpx; font-weight: 600;">{{withdrawableText}}</view>
+      </view>
+      <view class="btn-ghost" style="border-color: #fff; color: #fff;" bindtap="goWithdraw">去提现</view>
+    </view>
+    <view class="row" style="margin-top: 24rpx;">
+      <view class="grow">
+        <view style="font-size: 24rpx; opacity: 0.8;">累计佣金（元）</view>
+        <view style="font-weight: 600;">{{totalText}}</view>
+      </view>
+      <view class="grow">
+        <view style="font-size: 24rpx; opacity: 0.8;">冻结中（元）</view>
+        <view style="font-weight: 600;">{{frozenText}}</view>
+      </view>
+      <view class="grow">
+        <view style="font-size: 24rpx; opacity: 0.8;">我的下级</view>
+        <view style="font-weight: 600;">{{summary.subCount}} 人</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 邀请与海报 -->
+  <view wx:if="{{summary}}" class="card row between">
+    <view class="row">
+      <text class="sub" style="margin-top: 0;">邀请码</text>
+      <text style="font-weight: 600; margin-left: 16rpx; letter-spacing: 2rpx;">{{summary.inviteCode}}</text>
+    </view>
+    <view class="row">
+      <view class="btn-ghost btn-sm" style="margin-right: 16rpx;" bindtap="copyInvite">复制</view>
+      <view class="btn-ghost btn-sm" bindtap="savePoster">保存海报</view>
+    </view>
+  </view>
+
+  <!-- 佣金明细 -->
+  <view class="section-title">最近佣金</view>
+  <view wx:for="{{commissions}}" wx:key="id" class="card">
+    <view class="row between">
+      <view style="font-weight: 600;">{{item.orderText}}</view>
+      <text class="price">+{{item.amountText}}</text>
+    </view>
+    <view class="row between" style="margin-top: 8rpx;">
+      <text class="weak">{{item.timeText}}</text>
+      <text class="tag {{item.statusInfo.cls}}">{{item.statusInfo.text}}</text>
+    </view>
+  </view>
+</view>

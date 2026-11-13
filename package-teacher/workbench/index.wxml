@@ -1,0 +1,36 @@
+<view class="page">
+  <!-- 快捷入口 -->
+  <view class="grid-3" style="margin-bottom: 32rpx;">
+    <view class="quick-item" bindtap="goScan">
+      <view class="quick-icon">📷</view>
+      <view>扫码核销</view>
+    </view>
+    <view class="quick-item" bindtap="goMyCourses">
+      <view class="quick-icon">📚</view>
+      <view>我的课程</view>
+    </view>
+  </view>
+
+  <!-- 日期切换 -->
+  <view class="row between card">
+    <text class="cell-arrow" bindtap="prev">‹</text>
+    <text style="font-weight: 600;">{{dateLabel}}</text>
+    <text class="cell-arrow" bindtap="next">›</text>
+  </view>
+
+  <!-- 今日课表 -->
+  <view class="section-title">课表</view>
+  <view wx:for="{{sessions}}" wx:key="id" class="card" bindtap="goRoster" data-id="{{item.id}}">
+    <view class="row between">
+      <view style="font-weight: 600;">{{item.timeText}} · {{item.courseName}}</view>
+      <text class="tag {{item.statusInfo.cls}}">{{item.statusInfo.text}}</text>
+    </view>
+    <view class="sub">{{item.placeText}}</view>
+    <view class="row between" style="margin-top: 16rpx;">
+      <text class="sub">已约 {{item.booked}} / {{item.capacity}}</text>
+      <view class="btn-ghost btn-sm">进入名单</view>
+    </view>
+  </view>
+
+  <view wx:if="{{isEmpty}}" class="empty">当日无课</view>
+</view>

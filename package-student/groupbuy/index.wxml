@@ -1,0 +1,19 @@
+<view class="page">
+  <view wx:for="{{list}}" wx:key="id" class="card" data-soldout="{{item.soldOut}}" bindtap="goDetail">
+    <view class="cover" style="background: {{item.coverColor}};">{{item.name}}</view>
+    <view style="margin-top: 16rpx; font-weight: 600;">{{item.name}}</view>
+    <view class="row between" style="margin-top: 12rpx;">
+      <view class="row">
+        <text class="price" style="font-size: 36rpx;">{{item.groupPriceText}}</text>
+        <text class="weak" style="text-decoration: line-through; margin-left: 12rpx;">{{item.originalPriceText}}</text>
+      </view>
+      <text class="tag {{item.soldOut ? 'tag-gray' : 'tag-warning'}}">{{item.remainText}}</text>
+    </view>
+    <view class="row between" style="margin-top: 12rpx;">
+      <text class="sub">已拼 {{item.joinedCount}} 人 · 剩余库存 {{item.stock}}</text>
+      <view class="btn-ghost btn-sm {{item.soldOut ? 'btn-disabled' : ''}}">发起拼团</view>
+    </view>
+  </view>
+
+  <view wx:if="{{!list.length}}" class="empty">暂无团购活动</view>
+</view>

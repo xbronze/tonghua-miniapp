@@ -1,0 +1,79 @@
+<!-- 渐变头部（自定义导航：标题 + 资料 + 统计） -->
+<view class="grad-head" style="padding-bottom: 140rpx;">
+  <view style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-row">我的</view>
+    <view class="profile-row">
+      <view class="avatar avatar-light">{{account.avatarChar}}</view>
+      <view class="grow" style="margin-left: 20rpx;">
+        <view class="profile-name">{{account.nickname}}</view>
+        <view class="profile-sub">{{account.communityName}}{{roleTextStr ? ' · ' + roleTextStr : ''}}</view>
+      </view>
+    </view>
+    <!-- 统计行：余额 / 卡包 / 卡券 -->
+    <view class="stat-row">
+      <view class="stat" bindtap="goRecharge">
+        <view class="stat-num">¥{{balanceText}}</view>
+        <view class="stat-label">余额</view>
+      </view>
+      <view class="stat" bindtap="todo" data-name="卡包">
+        <view class="stat-num">{{activeCards}}</view>
+        <view class="stat-label">生效卡包</view>
+      </view>
+      <view class="stat" bindtap="todo" data-name="卡券包">
+        <view class="stat-num">{{activeCoupons}}</view>
+        <view class="stat-label">可用卡券</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 限制约课提示条 -->
+<view wx:if="{{restrictBooking}}" style="margin: -120rpx 24rpx 0; position: relative;">
+  <view class="card" style="background: #FCF1E7; margin-bottom: 0;">
+    <view class="sub" style="color: var(--th-warning); margin-top: 0;">{{restrictBooking}}</view>
+  </view>
+</view>
+
+<!-- 白色圆角面板：服务列表 -->
+<view class="panel" style="{{restrictBooking ? 'margin-top: 24rpx;' : ''}}">
+  <view class="cell" bindtap="todo" data-name="订单列表">
+    <view class="row"><text class="cell-icon">🧾</text><text>订单</text></view>
+    <text class="cell-arrow">›</text>
+  </view>
+  <view class="cell" bindtap="todo" data-name="我的班级">
+    <view class="row"><text class="cell-icon">🏫</text><text>我的班级</text></view>
+    <text class="cell-arrow">›</text>
+  </view>
+  <view class="cell" bindtap="todo" data-name="关联上课人">
+    <view class="row"><text class="cell-icon">👨‍👩‍👧</text><text>关联上课人</text></view>
+    <text class="cell-arrow">›</text>
+  </view>
+  <view class="cell" bindtap="todo" data-name="社区变更">
+    <view class="row"><text class="cell-icon">🔄</text><text>社区变更</text></view>
+    <text class="cell-arrow">›</text>
+  </view>
+  <view class="cell" bindtap="todo" data-name="申诉">
+    <view class="row"><text class="cell-icon">✍️</text><text>申诉</text></view>
+    <text class="cell-arrow">›</text>
+  </view>
+  <view class="cell" bindtap="todo" data-name="隐私政策">
+    <view class="row"><text class="cell-icon">🔒</text><text>隐私政策</text></view>
+    <text class="cell-arrow">›</text>
+  </view>
+  <view wx:if="{{isDistributor}}" class="cell" bindtap="goDistribution">
+    <view class="row"><text class="cell-icon">🤝</text><text>分销中心</text></view>
+    <text class="cell-arrow">›</text>
+  </view>
+</view>
+
+<!-- 老师工作台绿卡（仅 TEACHER） -->
+<view wx:if="{{isTeacher}}" class="teacher-card row between" bindtap="goWorkbench" style="margin: 24rpx;">
+  <view class="row">
+    <text style="font-size: 44rpx; margin-right: 16rpx;">📋</text>
+    <view>
+      <view style="font-weight: 600;">老师工作台</view>
+      <view class="teacher-sub">今日课表 · 名单核销</view>
+    </view>
+  </view>
+  <text style="opacity: 0.85;">›</text>
+</view>

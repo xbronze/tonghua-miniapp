@@ -1,0 +1,77 @@
+<!-- 渐变头部（自定义导航，含状态栏与社区定位） -->
+<view class="grad-head">
+  <view style="padding-top: {{statusBarHeight}}px;">
+    <!-- 左上角显示社区名（注册时选定，来自 account.communityName），不做定位 -->
+    <view class="nav-row">{{communityName || '未选择社区'}}</view>
+  </view>
+</view>
+
+<!-- hero 卡 -->
+<view class="hero-card">
+  <view class="grow">
+    <view class="hero-title">桐花社区课程服务</view>
+    <view class="hero-sub">新社区 · 新生活 · 好课程</view>
+  </view>
+  <view class="hero-art">🏘️</view>
+</view>
+
+<view class="page-inner">
+  <!-- 公告轮播 -->
+  <swiper class="banner-swiper" autoplay circular indicator-dots>
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <view class="banner" style="background: {{item.color}};">{{item.title}}</view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 常用服务：约课 / 充值 / 团购 / 消息 -->
+  <view class="section-title">常用服务</view>
+  <view class="icon-row">
+    <view class="icon-item" bindtap="goCourseTab">
+      <view class="icon-box ib-blue">📅</view>
+      <view class="icon-label">约课</view>
+    </view>
+    <view class="icon-item" bindtap="goRecharge">
+      <view class="icon-box ib-teal">💰</view>
+      <view class="icon-label">充值</view>
+    </view>
+    <view class="icon-item" bindtap="goGroupbuy">
+      <view class="icon-box ib-orange">🎁</view>
+      <view class="icon-label">团购</view>
+    </view>
+    <view class="icon-item" bindtap="goMessageTab">
+      <view class="icon-box ib-purple">📮</view>
+      <view class="icon-label">消息</view>
+    </view>
+  </view>
+
+  <!-- 社区服务磁贴宫格（占位） -->
+  <view class="section-title">社区服务</view>
+  <view class="tile-grid">
+    <view
+      wx:for="{{tiles}}"
+      wx:key="name"
+      class="tile {{item.cls}}"
+      bindtap="openTile"
+      data-name="{{item.name}}"
+    >
+      <view>
+        <view class="tile-name">{{item.name}}</view>
+        <view class="tile-desc">{{item.desc}}</view>
+      </view>
+      <view class="tile-icon">{{item.icon}}</view>
+    </view>
+  </view>
+
+  <!-- 最近一条有效预约 -->
+  <block wx:if="{{latestBooking}}">
+    <view class="section-title">最近预约</view>
+    <view class="card">
+      <view class="row between">
+        <view style="font-weight: 600;">{{latestBooking.courseName}}</view>
+        <text class="tag {{latestBooking.statusInfo.cls}}">{{latestBooking.statusInfo.text}}</text>
+      </view>
+      <view class="sub">{{latestBooking.dateText}} {{latestBooking.timeText}} · {{latestBooking.relatedName || '本人'}}</view>
+      <view wx:if="{{latestBooking.checkableNow}}" class="btn-primary" style="margin-top: 24rpx;" catchtap="showCode">出示核销码</view>
+    </view>
+  </block>
+</view>

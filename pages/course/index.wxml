@@ -1,0 +1,41 @@
+<!-- 渐变头部（自定义导航） -->
+<view class="grad-head" style="padding-bottom: 80rpx;">
+  <view style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-row">课程</view>
+  </view>
+</view>
+
+<!-- 筛选 tabs 上叠渐变头 -->
+<view class="page-inner" style="margin-top: -56rpx;">
+  <!-- 筛选条 -->
+  <view class="tabs">
+    <view
+      wx:for="{{filters}}"
+      wx:key="key"
+      class="tab {{active === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="switchFilter"
+    >{{item.text}}</view>
+  </view>
+
+  <!-- 课程卡片流 -->
+  <view wx:for="{{courses}}" wx:key="id" class="card" bindtap="goDetail">
+    <view class="cover" style="background: {{item.coverColor}};">{{item.name}}</view>
+    <view style="margin-top: 16rpx; font-weight: 600;">{{item.name}}</view>
+    <view class="row between" style="margin-top: 12rpx;">
+      <view>
+        <text class="tag tag-primary">{{item.audienceText}}</text>
+        <text class="sub" style="margin-top: 0;">{{item.teacherName}} · {{item.ageRange}}</text>
+      </view>
+      <text class="price">{{item.priceText}}</text>
+    </view>
+    <view class="sub">剩余名额：{{item.remainQty}} / {{item.capacity}}</view>
+  </view>
+
+  <!-- 空态：区分无课程与筛选无结果 -->
+  <view wx:if="{{isEmpty}}">
+    <view wx:if="{{isFiltered}}" class="empty">筛选无结果</view>
+    <view wx:else class="empty">暂无课程</view>
+    <view wx:if="{{isFiltered}}" class="btn-ghost" style="margin: 0 120rpx;" bindtap="clearFilter">清空筛选</view>
+  </view>
+</view>

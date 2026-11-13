@@ -1,0 +1,28 @@
+<view class="page">
+  <!-- 余额卡片 -->
+  <view class="card row between">
+    <view>
+      <view class="weak">当前余额</view>
+      <view class="money-big">¥{{balanceText}}</view>
+    </view>
+    <text style="font-size: 56rpx;">💰</text>
+  </view>
+
+  <!-- 充值档位 -->
+  <view class="section-title">选择档位</view>
+  <view
+    wx:for="{{tiers}}"
+    wx:key="id"
+    class="card tier {{selected === item.id ? 'tier-active' : ''}}"
+    data-id="{{item.id}}"
+    bindtap="select"
+  >
+    <view class="row between">
+      <view class="money-big">{{item.amountText}}</view>
+      <text class="tag {{item.giftFen ? 'tag-warning' : 'tag-gray'}}">{{item.giftText}}</text>
+    </view>
+  </view>
+
+  <!-- 支付按钮 -->
+  <view class="btn-primary" bindtap="pay">确认充值</view>
+</view>

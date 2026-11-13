@@ -1,0 +1,15 @@
+<view class="page">
+  <view wx:for="{{list}}" wx:key="id" class="card" bindtap="goDetail">
+    <view class="row between">
+      <view style="font-weight: 600;">{{item.dateText}} · {{item.courseName}}</view>
+      <text class="cell-arrow">›</text>
+    </view>
+    <view class="sub">{{item.timeText}}</view>
+    <view class="row" style="margin-top: 12rpx;">
+      <text class="tag tag-success">到课 {{item.attended}}</text>
+      <text class="tag tag-error">缺勤 {{item.absent}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{!list.length}}" class="empty">暂无授课记录</view>
+</view>
