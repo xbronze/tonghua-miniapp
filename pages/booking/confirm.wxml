@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="card">
+    <view class="title">{{courseName || '课程预约'}}</view>
+    <view class="muted" style="margin-top: 8rpx;">{{free ? '免费课程，预约即成功' : '请选择课程权益卡'}}</view>
+  </view>
+
+  <view wx:if="{{!free}}">
+    <view wx:if="{{loading}}" class="empty">加载可用权益...</view>
+    <view wx:elif="{{assets.length === 0}}" class="card">
+      <view class="muted">暂无可用于该课程的权益卡，请先联系社区购买。</view>
+    </view>
+    <view
+      wx:for="{{assets}}"
+      wx:key="id"
+      class="card asset-item {{selectedAssetId === item.id ? 'selected' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="selectAsset"
+    >
+      <view class="row-between">
+        <view class="row">
+          <view class="radio {{selectedAssetId === item.id ? 'checked' : ''}}"></view>
+          <view>
+            <view class="title" style="font-size: 28rpx;">{{item.productName || item.typeText}}</view>
+            <view class="muted" style="margin-top: 6rpx;">
+              {{item.typeText}} · {{item.remainText}}
+              <text wx:if="{{item.validText}}"> · 有效期至 {{item.validText}}</text>
+            </view>
+          </view>
+        </view>
+        <text class="tag">{{item.typeText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <button
+    class="btn-primary"
+    style="margin-top: 32rpx;"
+    bindtap="submit"
+    disabled="{{submitting || loading}}"
+  >{{submitting ? '提交中...' : '确认预约'}}</button>
+</view>

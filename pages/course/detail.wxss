@@ -1,0 +1,29 @@
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin: 12rpx 0 20rpx;
+}
+
+.detail {
+  margin-top: 20rpx;
+  color: #5C6570;
+  font-size: 26rpx;
+  line-height: 1.7;
+}
+
+.btn-mini {
+  background: #1B5AC2;
+  color: #FFFFFF;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32rpx;
+  line-height: 1.2;
+  min-height: 60rpx;
+}
+
+.btn-mini::after {
+  border: none;
+}

@@ -1,44 +1,56 @@
 {
   "pages": [
-    "pages/home/index",
-    "pages/course/index",
-    "pages/booking/index",
-    "pages/message/index",
-    "pages/mine/index"
+    "pages/index/index",
+    "pages/service/index",
+    "pages/course/list",
+    "pages/course/detail",
+    "pages/booking/confirm",
+    "pages/order/index",
+    "pages/asset/my",
+    "pages/mine/mine",
+    "pages/profile/profile",
+    "pages/login/login",
+    "pages/register/register",
+    "pages/community/select"
   ],
-  "subpackages": [
-    {
-      "root": "package-teacher",
-      "pages": ["workbench/index", "roster/index", "checkin/index", "history/index"]
-    },
-    {
-      "root": "package-student",
-      "pages": ["groupbuy/index", "recharge/index", "distribution/index"]
-    }
-  ],
-  "preloadRule": {
-    "pages/home/index": { "network": "all", "packages": ["package-teacher"] },
-    "pages/mine/index": { "network": "all", "packages": ["package-teacher"] }
-  },
   "window": {
-    "navigationBarBackgroundColor": "#ffffff",
     "navigationBarTitleText": "桐花社区",
-    "navigationBarTextStyle": "black",
-    "backgroundColor": "#f5f6f7"
+    "navigationBarBackgroundColor": "#1B5AC2",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F7FA"
   },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于为你推荐附近的社区"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
   "tabBar": {
-    "color": "#999999",
-    "selectedColor": "#1f7a5c",
+    "color": "#8F99A3",
+    "selectedColor": "#1B5AC2",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
     "list": [
-      { "pagePath": "pages/home/index", "text": "首页" },
-      { "pagePath": "pages/course/index", "text": "课程" },
-      { "pagePath": "pages/booking/index", "text": "我的预约" },
-      { "pagePath": "pages/message/index", "text": "消息" },
-      { "pagePath": "pages/mine/index", "text": "我的" }
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/service/index",
+        "text": "服务"
+      },
+      {
+        "pagePath": "pages/order/index",
+        "text": "订单"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
     ]
   },
   "style": "v2",
-  "componentFramework": "glass-easel",
-  "lazyCodeLoading": "requiredComponents",
   "sitemapLocation": "sitemap.json"
 }

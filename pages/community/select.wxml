@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="muted" style="margin-bottom: 24rpx;">请选择你所属的社区，注册后不可自行更改</view>
+
+  <view wx:if="{{loading}}" class="empty">加载中...</view>
+  <view wx:elif="{{communities.length === 0}}" class="empty">暂无可用社区</view>
+
+  <block wx:else>
+    <view wx:if="{{nearbyTip}}" class="locate-tip">{{nearbyTip}}</view>
+
+    <view
+      wx:for="{{communities}}"
+      wx:key="id"
+      class="card row-between {{item.recommend ? 'card-recommend' : ''}}"
+      bindtap="choose"
+      data-item="{{item}}"
+    >
+      <view>
+        <view class="title">{{item.name}}</view>
+        <view class="muted" style="margin-top: 8rpx;">{{item.address || ''}}</view>
+        <view wx:if="{{item.recommend}}" class="tag recommend-tag">离你最近 · {{item.distanceText}}</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+  </block>
+</view>

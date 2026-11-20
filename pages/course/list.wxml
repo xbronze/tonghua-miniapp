@@ -1,0 +1,21 @@
+<view class="container">
+  <view class="muted" style="padding: 0 8rpx 20rpx;">{{communityName}} · 全部在招课程</view>
+
+  <view wx:if="{{courses.length === 0 && !loading}}" class="empty">该社区暂无在招课程</view>
+
+  <view wx:for="{{courses}}" wx:key="id" class="card" bindtap="goDetail" data-id="{{item.id}}">
+    <image wx:if="{{item.coverUrl}}" class="cover" src="{{item.coverUrl}}" mode="aspectFill" />
+    <view class="row-between" style="margin-top: 20rpx;">
+      <view class="title">{{item.name}}</view>
+      <text class="price">{{item.priceText}}</text>
+    </view>
+    <view class="row" style="margin-top: 14rpx; flex-wrap: wrap;">
+      <text wx:if="{{item.category}}" class="tag">{{item.category}}</text>
+      <text wx:if="{{item.audienceText}}" class="tag" style="margin-left: 12rpx;">{{item.audienceText}}</text>
+      <text wx:if="{{item.capacity}}" class="tag tag-gray" style="margin-left: 12rpx;">{{item.capacity}} 人班</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="muted" style="text-align: center; padding: 24rpx;">加载中...</view>
+  <view wx:if="{{!hasMore && courses.length > 0}}" class="muted" style="text-align: center; padding: 24rpx;">没有更多了</view>
+</view>

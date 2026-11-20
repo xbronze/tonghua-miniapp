@@ -1,17 +1,64 @@
-// 通用格式化工具
-// 金额：服务端按分存储，前端只做展示转换（概设：实付金额服务端计算，前端不参与）
-function formatMoney(fen) {
-  if (fen === null || fen === undefined) return '0.00'
-  return (fen / 100).toFixed(2)
+/**
+ * 金额格式化：分 → 元
+ */
+function fen2yuan(fen) {
+  if (fen === null || fen === undefined) {
+    return '0.00'
+  }
+  return (Number(fen) / 100).toFixed(2)
 }
 
-function formatDate(ts, withTime) {
-  if (!ts) return ''
-  const d = new Date(ts)
-  const p = n => String(n).padStart(2, '0')
-  const base = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate())
-  if (!withTime) return base
-  return base + ' ' + p(d.getHours()) + ':' + p(d.getMinutes())
+/**
+ * 时间格式化：'09:00:00' → '09:00'
+ */
+function hhmm(time) {
+  if (!time) {
+    return ''
+  }
+  return String(time).slice(0, 5)
 }
 
-module.exports = { formatMoney, formatDate }
+/**
+ * 日期显示：'2026-11-20' → '11月20日 周五'
+ */
+function friendlyDate(date) {
+  if (!date) {
+    return ''
+  }
+  const d = new Date(String(date).replace(/-/g, '/'))
+  if (isNaN(d.getTime())) {
+    return date
+  }
+  const weeks = ['日', '一', '二', '三', '四', '五', '六']
+  return `${d.getMonth() + 1}月${d.getDate()}日 周${weeks[d.getDay()]}`
+}
+
+/**
+ * 预约状态文案
+ */
+const BOOKING_STATUS_TEXT = {
+  BOOKED: '已预约',
+  COMPLETED: '已完成',
+  CANCELLED: '已取消',
+  NO_SHOW: '已旷课',
+  ABSENT: '已请假'
+}
+
+function bookingStatusText(status) {
+  return BOOKING_STATUS_TEXT[status] || status || ''
+}
+
+/**
+ * 权益类型文案
+ */
+const ASSET_TYPE_TEXT = {
+  CARD: '次卡',
+  MONTHLY: '通兑月卡',
+  SINGLE: '单次课'
+}
+
+function assetTypeText(type) {
+  return ASSET_TYPE_TEXT[type] || type || ''
+}
+
+module.exports = { fen2yuan, hhmm, friendlyDate, bookingStatusText, assetTypeText }

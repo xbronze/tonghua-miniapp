@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="page-head">
+    <view class="title-lg">社区服务</view>
+    <view class="muted" style="margin-top: 8rpx;">选择你需要的服务，更多功能陆续开放</view>
+  </view>
+
+  <view class="service-grid">
+    <view
+      wx:for="{{services}}"
+      wx:key="key"
+      class="service-item"
+      data-item="{{item}}"
+      bindtap="onServiceTap"
+    >
+      <view class="service-icon-box {{item.available ? '' : 'service-icon-box-disabled'}}">
+        <image class="service-icon" src="{{item.icon}}" />
+      </view>
+      <view class="service-name">{{item.name}}</view>
+      <view class="service-desc">{{item.available ? item.desc : '即将开放'}}</view>
+    </view>
+  </view>
+</view>

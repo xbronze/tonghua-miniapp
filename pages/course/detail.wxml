@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="card" wx:if="{{course}}">
+    <image wx:if="{{course.coverUrl}}" class="cover" src="{{course.coverUrl}}" mode="aspectFill" />
+    <view class="row-between" style="margin-top: 20rpx;">
+      <view class="title">{{course.name}}</view>
+      <text class="price">{{course.priceText}}</text>
+    </view>
+    <view class="row" style="margin-top: 14rpx; flex-wrap: wrap;">
+      <text wx:if="{{course.category}}" class="tag">{{course.category}}</text>
+      <text wx:if="{{course.audience}}" class="tag tag-gray" style="margin-left: 12rpx;">{{course.audience}}</text>
+    </view>
+    <view wx:if="{{course.detail}}" class="detail">{{course.detail}}</view>
+  </view>
+
+  <view class="section-title">可约课次</view>
+
+  <view wx:if="{{loading}}" class="empty">加载中...</view>
+  <view wx:elif="{{sessions.length === 0}}" class="empty">暂无可约课次</view>
+
+  <view wx:for="{{sessions}}" wx:key="id" class="card">
+    <view class="row-between">
+      <view>
+        <view class="title" style="font-size: 28rpx;">{{item.dateText}} {{item.timeText}}</view>
+        <view class="muted" style="margin-top: 8rpx;">
+          {{item.roomName || ''}} · 剩余 {{item.remain}}/{{item.capacity}}
+        </view>
+      </view>
+      <button
+        class="btn-mini {{item.remain <= 0 ? 'btn-disabled' : ''}}"
+        size="mini"
+        data-item="{{item}}"
+        bindtap="book"
+      >{{item.remain <= 0 ? '已满' : '预约'}}</button>
+    </view>
+  </view>
+</view>

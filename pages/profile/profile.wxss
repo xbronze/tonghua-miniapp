@@ -1,0 +1,10 @@
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin: 24rpx 8rpx 20rpx;
+}
+
+.form-input-readonly {
+  color: var(--color-text-sub);
+  background: #F7F8FA;
+}

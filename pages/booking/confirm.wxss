@@ -1,0 +1,21 @@
+.asset-item {
+  border: 2rpx solid transparent;
+}
+
+.asset-item.selected {
+  border-color: #1B5AC2;
+}
+
+.radio {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  border: 2rpx solid #B8C0C8;
+  margin-right: 18rpx;
+  flex-shrink: 0;
+}
+
+.radio.checked {
+  border-color: #1B5AC2;
+  background: radial-gradient(circle, #1B5AC2 0 45%, #FFFFFF 50% 100%);
+}

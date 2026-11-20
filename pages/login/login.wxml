@@ -1,0 +1,46 @@
+<view class="container">
+  <view style="text-align: center; padding: 80rpx 0 60rpx;">
+    <view style="font-size: 44rpx; font-weight: 700; color: #1B5AC2;">桐花社区</view>
+    <view class="muted" style="margin-top: 12rpx;">社区课程与活动预约</view>
+  </view>
+
+  <view class="card">
+    <view class="form-item">
+      <text class="form-label">手机号</text>
+      <input
+        class="form-input"
+        type="number"
+        maxlength="11"
+        placeholder="请输入手机号"
+        placeholder-class="placeholder"
+        value="{{phone}}"
+        data-field="phone"
+        bindinput="onInput"
+      />
+    </view>
+    <view class="form-item" style="border-bottom: none;">
+      <text class="form-label">密码</text>
+      <input
+        class="form-input"
+        password
+        maxlength="32"
+        placeholder="请输入密码"
+        placeholder-class="placeholder"
+        value="{{password}}"
+        data-field="password"
+        bindinput="onInput"
+      />
+    </view>
+  </view>
+
+  <button class="btn-primary" bindtap="loginByPassword" disabled="{{submitting}}">登 录</button>
+
+  <view style="margin-top: 28rpx;">
+    <button class="btn-ghost" bindtap="loginByWechat" disabled="{{submitting}}">微信一键登录</button>
+  </view>
+
+  <view class="row" style="justify-content: center; margin-top: 40rpx;">
+    <text class="muted">还没有账号？</text>
+    <text style="color: #1B5AC2; margin-left: 8rpx;" bindtap="goRegister">立即注册</text>
+  </view>
+</view>

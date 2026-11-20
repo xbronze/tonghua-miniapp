@@ -1,0 +1,45 @@
+.form-picker {
+  display: flex;
+  align-items: center;
+}
+
+.mode-tabs {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 8rpx;
+  margin-bottom: 20rpx;
+}
+
+.mode-tab {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  border-radius: 8rpx;
+  color: #8F99A3;
+  font-size: 28rpx;
+}
+
+.mode-tab.active {
+  background: #EAF1FD;
+  color: #1B5AC2;
+  font-weight: 600;
+}
+
+.checkbox {
+  width: 36rpx;
+  height: 36rpx;
+  border: 2rpx solid #B8C0C8;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 24rpx;
+  flex-shrink: 0;
+}
+
+.checkbox.checked {
+  background: #1B5AC2;
+  border-color: #1B5AC2;
+}

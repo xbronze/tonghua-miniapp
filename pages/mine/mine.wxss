@@ -1,0 +1,33 @@
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #1B5AC2;
+  color: #FFFFFF;
+  font-size: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-info {
+  flex: 1;
+  margin-left: 24rpx;
+  min-width: 0;
+}
+
+.arrow {
+  color: #B8C0C8;
+  font-size: 36rpx;
+  margin-left: 16rpx;
+}
+
+.list-item {
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid #F0F1F2;
+}
+
+.bind-text {
+  color: #1B5AC2;
+  font-size: 26rpx;
+}

@@ -1,0 +1,95 @@
+const { get, post } = require('../../utils/request')
+
+Page({
+  data: {
+    loggedIn: false,
+    account: null,
+    communityName: '',
+    large: false
+  },
+
+  onShow() {
+    const loggedIn = !!wx.getStorageSync('token')
+    this.setData({
+      loggedIn,
+      large: !!wx.getStorageSync('largeFont'),
+      account: wx.getStorageSync('account') || null,
+      communityName: wx.getStorageSync('communityName') || ''
+    })
+    if (loggedIn) {
+      this.loadMe()
+    }
+  },
+
+  toggleLarge(e) {
+    const large = e.detail.value
+    wx.setStorageSync('largeFont', large)
+    this.setData({ large })
+  },
+
+  loadMe() {
+    get('/api/user/auth/me', {}, { silent: true })
+      .then((account) => {
+        this.setData({ account })
+        wx.setStorageSync('account', account)
+        if (account.communityName) {
+          wx.setStorageSync('communityName', account.communityName)
+        }
+      })
+      .catch(() => {})
+  },
+
+  goLogin() {
+    wx.navigateTo({ url: '/pages/login/login' })
+  },
+
+  goProfile() {
+    wx.navigateTo({ url: '/pages/profile/profile' })
+  },
+
+  goAsset() {
+    wx.navigateTo({ url: '/pages/asset/my' })
+  },
+
+  bindWechat() {
+    wx.login({
+      success: (res) => {
+        if (!res.code) {
+          wx.showToast({ title: '微信授权失败', icon: 'none' })
+          return
+        }
+        post('/api/user/auth/bind-wechat', { code: res.code })
+          .then((account) => {
+            wx.setStorageSync('account', account)
+            this.setData({ account })
+            wx.showToast({ title: '绑定成功', icon: 'success' })
+          })
+          .catch(() => {})
+      },
+      fail: () => {
+        wx.showToast({ title: '微信授权失败', icon: 'none' })
+      }
+    })
+  },
+
+  logout() {
+    wx.showModal({
+      title: '退出登录',
+      content: '确定退出当前账号？',
+      success: (res) => {
+        if (!res.confirm) {
+          return
+        }
+        post('/api/user/auth/logout', {}, { silent: true })
+          .catch(() => {})
+          .finally(() => {
+            wx.removeStorageSync('token')
+            wx.removeStorageSync('account')
+            getApp().globalData.account = null
+            this.setData({ loggedIn: false, account: null })
+            wx.showToast({ title: '已退出', icon: 'none' })
+          })
+      }
+    })
+  }
+})

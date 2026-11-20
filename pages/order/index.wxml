@@ -1,0 +1,94 @@
+<view class="container">
+  <view wx:if="{{!loggedIn}}" class="empty">
+    <view>登录后查看预约与订单</view>
+    <button class="btn-primary" style="margin-top: 32rpx; width: 320rpx;" bindtap="goLogin">去登录</button>
+  </view>
+
+  <block wx:else>
+    <view class="tabs">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="key"
+        class="tab {{tab === item.key ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="switchTab"
+      >{{item.name}}</view>
+    </view>
+
+    <!-- 全部 -->
+    <block wx:if="{{tab === 'all'}}">
+      <view wx:if="{{combined.length === 0 && !loading}}" class="empty">暂无记录</view>
+      <block wx:for="{{combined}}" wx:key="key">
+        <view wx:if="{{item.type === 'booking'}}" class="card">
+          <view class="row-between">
+            <view class="title" style="font-size: 30rpx;">{{item.courseName}}</view>
+            <text class="tag {{item.status === 'BOOKED' ? '' : 'tag-gray'}}">{{item.statusText}}</text>
+          </view>
+          <view class="muted" style="margin-top: 10rpx;">{{item.dateText}} {{item.timeText}}</view>
+          <view wx:if="{{item.showCode}}" class="code-box">
+            <view class="muted" style="text-align: center;">到店核销码</view>
+            <view class="code">{{item.checkinCode}}</view>
+          </view>
+        </view>
+        <view wx:else class="card">
+          <view class="row-between">
+            <view class="title" style="font-size: 30rpx;">{{item.typeText}}</view>
+            <text class="tag tag-gray">{{item.statusText}}</text>
+          </view>
+          <view class="row-between" style="margin-top: 10rpx;">
+            <text class="muted">{{item.createdText}}</text>
+            <text class="price">{{item.amountText}}</text>
+          </view>
+        </view>
+      </block>
+    </block>
+
+    <!-- 课程预约 -->
+    <block wx:if="{{tab === 'booking'}}">
+      <view wx:if="{{bookings.length === 0 && !loading}}" class="empty">暂无课程预约</view>
+      <view wx:for="{{bookings}}" wx:key="id" class="card">
+        <view class="row-between">
+          <view class="title" style="font-size: 30rpx;">{{item.courseName}}</view>
+          <text class="tag {{item.status === 'BOOKED' ? '' : 'tag-gray'}}">{{item.statusText}}</text>
+        </view>
+        <view class="muted" style="margin-top: 10rpx;">{{item.dateText}} {{item.timeText}}</view>
+        <view wx:if="{{item.showCode}}" class="code-box">
+          <view class="muted" style="text-align: center;">到店核销码</view>
+          <view class="code">{{item.checkinCode}}</view>
+          <view class="muted" style="text-align: center;">请向老师出示或报出该号码</view>
+        </view>
+        <view class="row-between" style="margin-top: 18rpx;">
+          <text class="muted">单号 {{item.bookingNo}}</text>
+          <button wx:if="{{item.canCancel}}" class="btn-mini-ghost" size="mini"
+            data-id="{{item.id}}" bindtap="cancelBooking">取消预约</button>
+        </view>
+      </view>
+    </block>
+
+    <!-- 已购订单 -->
+    <block wx:if="{{tab === 'order'}}">
+      <view wx:if="{{orders.length === 0 && !loading}}" class="empty">暂无订单</view>
+      <view wx:for="{{orders}}" wx:key="id" class="card">
+        <view class="row-between">
+          <view class="title" style="font-size: 30rpx;">{{item.typeText}}</view>
+          <text class="tag tag-gray">{{item.statusText}}</text>
+        </view>
+        <view class="row-between" style="margin-top: 10rpx;">
+          <text class="muted">{{item.createdText}}</text>
+          <text class="price">{{item.amountText}}</text>
+        </view>
+        <view class="muted" style="margin-top: 8rpx;">单号 {{item.orderNo}}</view>
+      </view>
+    </block>
+
+    <!-- 医疗服务 -->
+    <block wx:if="{{tab === 'medical'}}">
+      <view class="empty">
+        <view>社区医疗服务即将开放</view>
+        <view class="muted" style="margin-top: 12rpx;">开放后可在此查看预约记录</view>
+      </view>
+    </block>
+
+    <view wx:if="{{loading}}" class="muted" style="text-align: center; padding: 24rpx;">加载中...</view>
+  </block>
+</view>

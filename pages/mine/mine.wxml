@@ -1,0 +1,42 @@
+<view class="container">
+  <view wx:if="{{!loggedIn}}" class="empty">
+    <view>登录后管理你的账号</view>
+    <button class="btn-primary" style="margin-top: 32rpx; width: 320rpx;" bindtap="goLogin">去登录</button>
+  </view>
+
+  <block wx:else>
+    <!-- 个人信息：点击头像或卡片进入个人信息页 -->
+    <view class="card row" bindtap="goProfile">
+      <view class="avatar">{{account.realName ? account.realName[0] : '居'}}</view>
+      <view class="profile-info">
+        <view class="title">{{account.realName || '社区居民'}}</view>
+        <view class="muted" style="margin-top: 6rpx;">{{account.phone || ''}}</view>
+        <view class="muted" style="margin-top: 4rpx;">所属社区：{{account.communityName || communityName || '未设置'}}</view>
+      </view>
+      <view class="arrow">›</view>
+    </view>
+
+    <view class="card">
+      <view class="row-between list-item" bindtap="goAsset">
+        <text>我的卡包</text>
+        <text class="muted">次卡、月卡统一管理 ›</text>
+      </view>
+      <view class="row-between list-item">
+        <text>微信绑定</text>
+        <view class="row">
+          <text wx:if="{{account.wechatBound}}" class="muted">已绑定</text>
+          <text wx:else class="bind-text" bindtap="bindWechat">去绑定 ›</text>
+        </view>
+      </view>
+      <view class="row-between list-item" style="border-bottom: none;">
+        <view>
+          <text>大字模式</text>
+          <view class="muted" style="margin-top: 4rpx;">放大字号与行高，便于长辈使用</view>
+        </view>
+        <switch checked="{{large}}" color="#1B5AC2" bindchange="toggleLarge" />
+      </view>
+    </view>
+
+    <button class="btn-ghost" style="margin-top: 40rpx;" bindtap="logout">退出登录</button>
+  </block>
+</view>
