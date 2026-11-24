@@ -1,15 +1,19 @@
-const { get, put } = require('../../utils/request')
+const { get, put, upload } = require('../../utils/request')
 
 Page({
   data: {
+    avatarUrl: '',
     realName: '',
     phone: '',
     communityName: '',
+    inviteCode: '',
     oldPassword: '',
     newPassword: '',
     confirmPassword: '',
+    showPassword: false,
     savingProfile: false,
-    savingPassword: false
+    savingPassword: false,
+    uploadingAvatar: false
   },
 
   onShow() {
@@ -19,9 +23,11 @@ Page({
     }
     const account = wx.getStorageSync('account') || {}
     this.setData({
+      avatarUrl: account.avatarUrl || '',
       realName: account.realName || '',
       phone: account.phone || '',
-      communityName: account.communityName || wx.getStorageSync('communityName') || ''
+      communityName: account.communityName || wx.getStorageSync('communityName') || '',
+      inviteCode: account.accountId ? String(account.accountId) : ''
     })
     this.loadMe()
   },
@@ -31,9 +37,11 @@ Page({
       .then((account) => {
         this.syncAccount(account)
         this.setData({
+          avatarUrl: account.avatarUrl || '',
           realName: account.realName || '',
           phone: account.phone || '',
-          communityName: account.communityName || ''
+          communityName: account.communityName || '',
+          inviteCode: account.accountId ? String(account.accountId) : this.data.inviteCode
         })
       })
       .catch(() => {})
@@ -53,6 +61,46 @@ Page({
     this.setData({ [field]: e.detail.value })
   },
 
+  copyInviteCode() {
+    if (!this.data.inviteCode) {
+      return
+    }
+    wx.setClipboardData({
+      data: this.data.inviteCode,
+      success: () => wx.showToast({ title: '邀请码已复制', icon: 'none' })
+    })
+  },
+
+  chooseAvatar() {
+    wx.chooseMedia({
+      count: 1,
+      mediaType: ['image'],
+      sizeType: ['compressed'],
+      success: (res) => {
+        const file = res.tempFiles && res.tempFiles[0]
+        if (file && file.tempFilePath) {
+          this.uploadAvatar(file.tempFilePath)
+        }
+      }
+    })
+  },
+
+  uploadAvatar(filePath) {
+    this.setData({ uploadingAvatar: true })
+    wx.showLoading({ title: '上传中' })
+    upload('/api/user/auth/avatar', filePath)
+      .then((account) => {
+        this.syncAccount(account)
+        this.setData({ avatarUrl: account.avatarUrl || '' })
+        wx.showToast({ title: '头像已更新', icon: 'success' })
+      })
+      .catch(() => {})
+      .finally(() => {
+        wx.hideLoading()
+        this.setData({ uploadingAvatar: false })
+      })
+  },
+
   saveProfile() {
     const realName = (this.data.realName || '').trim()
     if (!realName) {
@@ -68,6 +116,15 @@ Page({
       })
       .catch(() => {})
       .finally(() => this.setData({ savingProfile: false }))
+  },
+
+  togglePassword() {
+    const showPassword = !this.data.showPassword
+    if (showPassword) {
+      this.setData({ showPassword })
+      return
+    }
+    this.setData({ showPassword, oldPassword: '', newPassword: '', confirmPassword: '' })
   },
 
   savePassword() {

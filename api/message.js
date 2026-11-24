@@ -1,27 +1,12 @@
-// 消息域接口：消息列表 / 单条已读 / 全部已读
-const config = require('../config')
-const { request } = require('./request')
-const { mockFetch } = require('./mock')
-const data = require('./mock-data')
+// 消息域接口：我的消息 / 未读数 / 重要信息（跑马灯）/ 详情（自动已读）
+const { get } = require('../utils/request')
 
-const getMessageList = params =>
-  config.useMock ? mockFetch(data.messages) : request({ url: '/api/user/message/list', data: params })
+const my = params => get('/api/user/msg/my', params, { silent: true })
 
-const markRead = id => {
-  if (config.useMock) {
-    const target = data.messages.find(m => m.id === id)
-    if (target) target.read = true
-    return mockFetch(true)
-  }
-  return request({ url: '/api/user/message/' + id + '/read', method: 'POST' })
-}
+const unread = () => get('/api/user/msg/unread', {}, { silent: true })
 
-const markAllRead = () => {
-  if (config.useMock) {
-    data.messages.forEach(m => { m.read = true })
-    return mockFetch(true)
-  }
-  return request({ url: '/api/user/message/read-all', method: 'POST' })
-}
+const important = () => get('/api/user/msg/important', {}, { silent: true })
 
-module.exports = { getMessageList, markRead, markAllRead }
+const detail = id => get(`/api/user/msg/${id}`, {}, { silent: true })
+
+module.exports = { my, unread, important, detail }

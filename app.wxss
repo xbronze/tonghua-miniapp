@@ -49,13 +49,13 @@ page {
 }
 
 .page {
-  padding: 0 32rpx 32rpx;
+  padding: 24rpx 32rpx 32rpx;
   box-sizing: border-box;
 }
 
 /* 兼容既有页面根容器 */
 .container {
-  padding: 0 32rpx 32rpx;
+  padding: 24rpx 32rpx 32rpx;
   box-sizing: border-box;
 }
 

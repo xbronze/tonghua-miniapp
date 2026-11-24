@@ -6,12 +6,18 @@
     "pages/course/detail",
     "pages/booking/confirm",
     "pages/order/index",
+    "pages/order/confirm",
+    "pages/coupon/index",
+    "pages/coupon/center",
+    "pages/term/list",
     "pages/asset/my",
     "pages/mine/mine",
     "pages/profile/profile",
     "pages/login/login",
     "pages/register/register",
-    "pages/community/select"
+    "pages/community/select",
+    "pages/msg/list",
+    "pages/msg/detail"
   ],
   "window": {
     "navigationBarTitleText": "桐花社区",
@@ -52,5 +58,6 @@
     ]
   },
   "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
   "sitemapLocation": "sitemap.json"
 }

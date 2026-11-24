@@ -1,6 +1,6 @@
 <view class="container">
   <view wx:if="{{!loggedIn}}" class="empty">
-    <view>登录后查看预约与订单</view>
+    <view>登录后查看课程与订单</view>
     <button class="btn-primary" style="margin-top: 32rpx; width: 320rpx;" bindtap="goLogin">去登录</button>
   </view>
 
@@ -25,6 +25,7 @@
             <text class="tag {{item.status === 'BOOKED' ? '' : 'tag-gray'}}">{{item.statusText}}</text>
           </view>
           <view class="muted" style="margin-top: 10rpx;">{{item.dateText}} {{item.timeText}}</view>
+          <view class="muted course-kind">{{item.kindText}}<text wx:if="{{item.source === 'TERM'}}"> · 按时间直接上课，无需再次预约</text></view>
           <view wx:if="{{item.showCode}}" class="code-box">
             <view class="muted" style="text-align: center;">到店核销码</view>
             <view class="code">{{item.checkinCode}}</view>
@@ -43,15 +44,16 @@
       </block>
     </block>
 
-    <!-- 课程预约 -->
+    <!-- 我的课程 -->
     <block wx:if="{{tab === 'booking'}}">
-      <view wx:if="{{bookings.length === 0 && !loading}}" class="empty">暂无课程预约</view>
+      <view wx:if="{{bookings.length === 0 && !loading}}" class="empty">暂无课程安排</view>
       <view wx:for="{{bookings}}" wx:key="id" class="card">
         <view class="row-between">
           <view class="title" style="font-size: 30rpx;">{{item.courseName}}</view>
           <text class="tag {{item.status === 'BOOKED' ? '' : 'tag-gray'}}">{{item.statusText}}</text>
         </view>
         <view class="muted" style="margin-top: 10rpx;">{{item.dateText}} {{item.timeText}}</view>
+        <view class="muted course-kind">{{item.kindText}}<text wx:if="{{item.source === 'TERM'}}"> · 按时间直接上课，无需再次预约</text></view>
         <view wx:if="{{item.showCode}}" class="code-box">
           <view class="muted" style="text-align: center;">到店核销码</view>
           <view class="code">{{item.checkinCode}}</view>
@@ -78,14 +80,6 @@
           <text class="price">{{item.amountText}}</text>
         </view>
         <view class="muted" style="margin-top: 8rpx;">单号 {{item.orderNo}}</view>
-      </view>
-    </block>
-
-    <!-- 医疗服务 -->
-    <block wx:if="{{tab === 'medical'}}">
-      <view class="empty">
-        <view>社区医疗服务即将开放</view>
-        <view class="muted" style="margin-top: 12rpx;">开放后可在此查看预约记录</view>
       </view>
     </block>
 

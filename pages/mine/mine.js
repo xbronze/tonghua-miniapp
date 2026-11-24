@@ -51,6 +51,10 @@ Page({
     wx.navigateTo({ url: '/pages/asset/my' })
   },
 
+  goCoupon() {
+    wx.navigateTo({ url: '/pages/coupon/index' })
+  },
+
   bindWechat() {
     wx.login({
       success: (res) => {

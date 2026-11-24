@@ -1,21 +1,14 @@
-.asset-item {
-  border: 2rpx solid transparent;
+.session-card {
+  border-left: 6rpx solid #1B5AC2;
 }
 
-.asset-item.selected {
-  border-color: #1B5AC2;
+.session-label {
+  color: #1B5AC2;
+  font-size: 24rpx;
+  font-weight: 600;
 }
 
-.radio {
-  width: 32rpx;
-  height: 32rpx;
-  border-radius: 50%;
-  border: 2rpx solid #B8C0C8;
-  margin-right: 18rpx;
-  flex-shrink: 0;
-}
-
-.radio.checked {
-  border-color: #1B5AC2;
-  background: radial-gradient(circle, #1B5AC2 0 45%, #FFFFFF 50% 100%);
+.error-tip {
+  color: #E8473C;
+  line-height: 1.6;
 }

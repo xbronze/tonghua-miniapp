@@ -1,0 +1,39 @@
+<view class="page">
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab {{activeTab === item.key ? 'tab-active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onTabTap"
+    >
+      {{item.name}}
+    </view>
+  </view>
+
+  <view wx:if="{{rows.length === 0 && !loading}}" class="empty">暂无信息</view>
+
+  <view
+    wx:for="{{rows}}"
+    wx:key="id"
+    class="msg-item"
+    data-id="{{item.id}}"
+    bindtap="onItemTap"
+  >
+    <view class="msg-main">
+      <view class="msg-title-row">
+        <view wx:if="{{item.unread}}" class="unread-dot"></view>
+        <text wx:if="{{item.top}}" class="tag tag-top">置顶</text>
+        <text wx:if="{{item.important}}" class="tag tag-important">重要</text>
+        <text class="msg-title {{item.unread ? 'msg-title-unread' : ''}}">{{item.title}}</text>
+      </view>
+      <view class="msg-sub">
+        <text class="msg-type">{{item.typeName}}</text>
+        <text class="msg-time">{{item.timeText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="foot-tip">加载中...</view>
+  <view wx:elif="{{finished && rows.length > 0}}" class="foot-tip">没有更多了</view>
+</view>

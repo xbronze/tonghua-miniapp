@@ -1,0 +1,21 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="empty">加载中...</view>
+  <view wx:elif="{{terms.length === 0}}" class="empty">该社区暂无报名中的班期</view>
+
+  <view wx:for="{{terms}}" wx:key="id" class="card" data-item="{{item}}" bindtap="goConfirm">
+    <view class="row-between">
+      <view class="title" style="font-size: 30rpx;">{{item.courseName || item.name}}</view>
+      <text class="price">{{item.priceText}}</text>
+    </view>
+    <view wx:if="{{item.name && item.name !== item.courseName}}" class="muted" style="margin-top: 8rpx;">{{item.name}}</view>
+    <view class="muted" style="margin-top: 8rpx;">
+      {{item.dateText}}<text wx:if="{{item.weekdays}}"> · {{item.weekdays}}</text>
+    </view>
+    <view class="row-between" style="margin-top: 12rpx;">
+      <text class="muted">{{item.teacherName || ''}} {{item.roomName || ''}}</text>
+      <text class="tag">{{item.remainText}}</text>
+    </view>
+    <view wx:if="{{item.deadlineText}}" class="muted" style="margin-top: 8rpx;">{{item.deadlineText}}</view>
+    <view class="muted" style="margin-top: 12rpx;">{{item.isFree ? '公益班期：点击进入课程详情，选择免费课次预约' : '收费班期：整期报名，支付后按课表直接上课'}}</view>
+  </view>
+</view>

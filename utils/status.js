@@ -24,10 +24,20 @@ const COMMISSION = {
 
 const MESSAGE_TYPE = { SYSTEM: '系统', COLLECT: '采集', REPLY: '回复' }
 const AUDIENCE = { ADULT: '成人', CHILD: '少儿', ELDER: '长者' }
+const CATEGORY = { Cultural: '文化类', Sports: '体育类' }
 const ROLE = { STUDENT: '学员', TEACHER: '老师', DISTRIBUTOR: '分销员', OPERATOR: '运营', ADMIN: '管理员' }
 
 function fallback(map, key) {
   return map[key] || { text: key, cls: 'tag-gray' }
+}
+
+// 逗号串（多选字段）→ 中文文案，如 "CHILD,ADULT" → "少儿、成人"
+function joinLabels(map, value) {
+  return String(value || '')
+    .split(',')
+    .filter(Boolean)
+    .map(key => map[key] || key)
+    .join('、')
 }
 
 module.exports = {
@@ -36,5 +46,8 @@ module.exports = {
   commission: key => fallback(COMMISSION, key),
   messageType: key => MESSAGE_TYPE[key] || key,
   audience: key => AUDIENCE[key] || key,
+  audienceText: value => joinLabels(AUDIENCE, value),
+  category: key => CATEGORY[key] || key,
+  categoryText: value => joinLabels(CATEGORY, value),
   role: key => ROLE[key] || key
 }

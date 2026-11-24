@@ -4,11 +4,39 @@
   margin: 12rpx 0 20rpx;
 }
 
+.section-divider {
+  text-align: center;
+  margin: 36rpx 0 16rpx;
+  color: #8B94A1;
+  font-size: 24rpx;
+  position: relative;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 80rpx;
+  height: 1rpx;
+  background: #E8EBF0;
+}
+
+.section-divider::before {
+  left: calc(50% - 180rpx);
+}
+
+.section-divider::after {
+  right: calc(50% - 180rpx);
+}
+
 .detail {
+  display: block;
   margin-top: 20rpx;
   color: #5C6570;
   font-size: 26rpx;
   line-height: 1.7;
+  word-break: break-all;
 }
 
 .btn-mini {
@@ -26,4 +54,61 @@
 
 .btn-mini::after {
   border: none;
+}
+
+.term-card {
+  border-left: 6rpx solid #1B5AC2;
+}
+
+.term-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.term-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.term-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: 20rpx;
+  flex-shrink: 0;
+}
+
+.term-price {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #E8473C;
+  margin-bottom: 12rpx;
+}
+
+.deadline {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #E8473C;
+}
+
+.term-card-purchased {
+  border-left-color: #2E9E6B;
+}
+
+.enrolled-tip {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #2E9E6B;
+}
+
+.schedule-tip {
+  margin: -8rpx 0 20rpx;
+  color: #8B94A1;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.schedule-card {
+  border-left: 6rpx solid #2E9E6B;
 }

@@ -10,7 +10,7 @@
       <text class="price">{{item.priceText}}</text>
     </view>
     <view class="row" style="margin-top: 14rpx; flex-wrap: wrap;">
-      <text wx:if="{{item.category}}" class="tag">{{item.category}}</text>
+      <text wx:if="{{item.categoryText}}" class="tag">{{item.categoryText}}</text>
       <text wx:if="{{item.audienceText}}" class="tag" style="margin-left: 12rpx;">{{item.audienceText}}</text>
       <text wx:if="{{item.capacity}}" class="tag tag-gray" style="margin-left: 12rpx;">{{item.capacity}} 人班</text>
     </view>

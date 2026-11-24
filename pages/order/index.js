@@ -26,9 +26,8 @@ Page({
     tab: 'all',
     tabs: [
       { key: 'all', name: '全部' },
-      { key: 'booking', name: '课程预约' },
-      { key: 'order', name: '已购订单' },
-      { key: 'medical', name: '医疗服务' }
+      { key: 'booking', name: '我的课程' },
+      { key: 'order', name: '已购订单' }
     ],
     combined: [],
     bookings: [],
@@ -86,8 +85,12 @@ Page({
           ? `${fmt.hhmm(b.sessionStartTime)}-${fmt.hhmm(b.sessionEndTime)}`
           : '',
         status: b.status,
-        statusText: fmt.bookingStatusText(b.status),
-        canCancel: b.status === 'BOOKED',
+        source: b.source,
+        kindText: b.source === 'TERM' ? '班期课程' : '公益预约',
+        statusText: b.source === 'TERM' && b.status === 'BOOKED'
+          ? '待上课'
+          : fmt.bookingStatusText(b.status),
+        canCancel: b.source !== 'TERM' && b.status === 'BOOKED',
         showCode: b.status === 'BOOKED' && !!b.checkinCode,
         sortTime: b.createdAt || `${b.sessionDate || ''} ${b.sessionStartTime || ''}`
       })))
@@ -114,7 +117,7 @@ Page({
     const id = e.currentTarget.dataset.id
     wx.showModal({
       title: '取消预约',
-      content: '确定取消该次预约？已占用的权益将退回。',
+      content: '确定取消该次公益课预约？名额将释放给其他居民。',
       success: (res) => {
         if (!res.confirm) {
           return

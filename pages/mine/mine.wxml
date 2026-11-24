@@ -6,8 +6,9 @@
 
   <block wx:else>
     <!-- 个人信息：点击头像或卡片进入个人信息页 -->
-    <view class="card row" bindtap="goProfile">
-      <view class="avatar">{{account.realName ? account.realName[0] : '居'}}</view>
+    <view class="card row profile-card" bindtap="goProfile">
+      <image wx:if="{{account.avatarUrl}}" class="avatar avatar-img" src="{{account.avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar">{{account.realName ? account.realName[0] : '居'}}</view>
       <view class="profile-info">
         <view class="title">{{account.realName || '社区居民'}}</view>
         <view class="muted" style="margin-top: 6rpx;">{{account.phone || ''}}</view>
@@ -17,6 +18,10 @@
     </view>
 
     <view class="card">
+      <view class="row-between list-item" bindtap="goCoupon">
+        <text>我的卡券</text>
+        <text class="muted">查看可用优惠券 ›</text>
+      </view>
       <view class="row-between list-item" bindtap="goAsset">
         <text>我的卡包</text>
         <text class="muted">次卡、月卡统一管理 ›</text>

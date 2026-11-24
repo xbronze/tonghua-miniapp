@@ -1,0 +1,46 @@
+<view class="container">
+  <view wx:if="{{!loggedIn}}" class="empty">
+    <view>登录后查看优惠券</view>
+    <button class="btn-primary" style="margin-top: 32rpx; width: 320rpx;" bindtap="goLogin">去登录</button>
+  </view>
+
+  <block wx:else>
+    <view class="row-between" style="margin-bottom: 16rpx;">
+      <text class="muted">我的卡券</text>
+      <text class="center-link" bindtap="goCenter">去领券中心 ›</text>
+    </view>
+
+    <view class="tabs">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="key"
+        class="tab {{active === item.key ? 'tab-active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="switchTab"
+      >{{item.name}}</view>
+    </view>
+
+    <view wx:if="{{loading}}" class="empty">加载中...</view>
+    <view wx:elif="{{coupons.length === 0}}" class="empty">暂无优惠券</view>
+
+    <view
+      wx:for="{{coupons}}"
+      wx:key="id"
+      class="coupon-card {{active === 'UNUSED' ? '' : 'coupon-card-disabled'}}"
+    >
+      <view class="coupon-left">
+        <view class="coupon-amount">{{item.amountText}}</view>
+        <view class="coupon-condition">{{item.conditionText}}</view>
+      </view>
+      <view class="coupon-right">
+        <view class="row-between">
+          <text class="coupon-name">{{item.templateName || item.typeText}}</text>
+          <text class="tag {{active === 'UNUSED' ? '' : 'tag-gray'}}">{{item.typeText}}</text>
+        </view>
+        <view class="muted" style="margin-top: 8rpx;">{{item.scopeText}} · {{item.validText}}</view>
+        <view wx:if="{{item.giftDesc}}" class="muted" style="margin-top: 4rpx;">赠品：{{item.giftDesc}}</view>
+        <view class="muted" style="margin-top: 4rpx;">券码 {{item.couponNo}}</view>
+      </view>
+    </view>
+  </block>
+</view>

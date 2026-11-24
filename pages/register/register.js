@@ -10,6 +10,7 @@ Page({
     phone: '',
     password: '',
     realName: '',
+    inviteCode: '',
     agreed: false,
     submitting: false
   },
@@ -47,7 +48,7 @@ Page({
   },
 
   submit() {
-    const { phone, password, realName, agreed, communityIndex, communities, mode } = this.data
+    const { phone, password, realName, inviteCode, agreed, communityIndex, communities, mode } = this.data
     if (!phone || !password) {
       wx.showToast({ title: '请填写手机号和密码', icon: 'none' })
       return
@@ -70,6 +71,9 @@ Page({
       realName,
       communityId: communities[communityIndex].id,
       privacyConfirmed: true
+    }
+    if (inviteCode && inviteCode.trim()) {
+      payload.inviteCode = inviteCode.trim()
     }
     if (mode === 'phone') {
       this.submitPhone(payload)

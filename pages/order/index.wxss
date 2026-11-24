@@ -3,7 +3,7 @@
   background: #FFFFFF;
   border-radius: 12rpx;
   padding: 8rpx;
-  margin-bottom: 24rpx;
+  margin: 24rpx 0;
 }
 
 .tab {
@@ -26,6 +26,11 @@
   padding: 20rpx;
   background: #EAF1FD;
   border-radius: 12rpx;
+}
+
+.course-kind {
+  margin-top: 8rpx;
+  line-height: 1.6;
 }
 
 .btn-mini-ghost {

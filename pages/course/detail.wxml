@@ -6,31 +6,86 @@
       <text class="price">{{course.priceText}}</text>
     </view>
     <view class="row" style="margin-top: 14rpx; flex-wrap: wrap;">
-      <text wx:if="{{course.category}}" class="tag">{{course.category}}</text>
-      <text wx:if="{{course.audience}}" class="tag tag-gray" style="margin-left: 12rpx;">{{course.audience}}</text>
+      <text wx:if="{{course.categoryText}}" class="tag">{{course.categoryText}}</text>
+      <text wx:if="{{course.audienceText}}" class="tag tag-gray" style="margin-left: 12rpx;">{{course.audienceText}}</text>
     </view>
-    <view wx:if="{{course.detail}}" class="detail">{{course.detail}}</view>
+    <rich-text wx:if="{{course.detail}}" class="detail" nodes="{{course.detail}}" />
   </view>
 
-  <view class="section-title">可约课次</view>
-
-  <view wx:if="{{loading}}" class="empty">加载中...</view>
-  <view wx:elif="{{sessions.length === 0}}" class="empty">暂无可约课次</view>
-
-  <view wx:for="{{sessions}}" wx:key="id" class="card">
-    <view class="row-between">
-      <view>
-        <view class="title" style="font-size: 28rpx;">{{item.dateText}} {{item.timeText}}</view>
-        <view class="muted" style="margin-top: 8rpx;">
-          {{item.roomName || ''}} · 剩余 {{item.remain}}/{{item.capacity}}
+  <!-- 收费班期：整期购买，支付后自动获得全部课次 -->
+  <block wx:if="{{paidTerms.length > 0}}">
+    <view class="section-title">选择班期 · 整期报名</view>
+    <view wx:for="{{paidTerms}}" wx:key="id" class="card term-card {{item.purchased ? 'term-card-purchased' : ''}}">
+      <view class="row-between">
+        <view class="term-info">
+          <view class="term-name">{{item.name || course.name}}</view>
+          <view class="muted" style="margin-top: 6rpx;">{{item.dateText || ''}}</view>
+          <view class="muted" style="margin-top: 4rpx;">
+            <text wx:if="{{item.roomName}}">{{item.roomName}} · </text>
+            <text wx:if="{{item.weekdays}}">{{item.weekdays}} · </text>
+            <text wx:if="{{item.totalSessions}}">共{{item.totalSessions}}次 · </text>
+            {{item.remainText}}
+          </view>
+          <view wx:if="{{item.purchased}}" class="enrolled-tip">已报名，无需再逐节预约</view>
+          <view wx:elif="{{item.deadlineText}}" class="deadline">{{item.deadlineText}}</view>
+        </view>
+        <view class="term-right">
+          <view class="term-price">{{item.priceText}}</view>
+          <button
+            class="btn-mini {{!item.purchased && item.remain <= 0 ? 'btn-disabled' : ''}}"
+            size="mini"
+            data-item="{{item}}"
+            bindtap="enrollTerm"
+          >{{item.purchased ? '查看课表' : (item.remain <= 0 ? '已满' : '立即报名')}}</button>
         </view>
       </view>
-      <button
-        class="btn-mini {{item.remain <= 0 ? 'btn-disabled' : ''}}"
-        size="mini"
-        data-item="{{item}}"
-        bindtap="book"
-      >{{item.remain <= 0 ? '已满' : '预约'}}</button>
     </view>
-  </view>
+  </block>
+
+  <!-- 已购班期：直接按时间上课 -->
+  <block wx:if="{{hasPurchasedTerms}}">
+    <view class="section-title">我的上课安排</view>
+    <view class="schedule-tip">班期报名已包含全部课次，请按时间到店上课。</view>
+    <view wx:if="{{enrolledSessions.length === 0}}" class="card muted">课次安排暂未发布，请稍后查看。</view>
+    <view wx:for="{{enrolledSessions}}" wx:key="id" class="card schedule-card">
+      <view class="row-between">
+        <view class="term-info">
+          <view class="title" style="font-size: 28rpx;">{{item.dateText}} {{item.timeText}}</view>
+          <view class="muted" style="margin-top: 8rpx;">
+            <text wx:if="{{item.termName}}">{{item.termName}}</text>
+            <text wx:if="{{item.roomName}}"> · {{item.roomName}}</text>
+          </view>
+        </view>
+        <text class="tag">已含在班期内</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 公益课：仅免费课次开放预约 -->
+  <block wx:if="{{freeTerms.length > 0 || publicSessions.length > 0}}">
+    <view class="section-title">公益场 · 免费预约课次</view>
+    <view class="schedule-tip">选择需要参加的课次，约满即止。</view>
+    <view wx:if="{{publicSessions.length === 0}}" class="empty">课次即将开放</view>
+    <view wx:for="{{publicSessions}}" wx:key="id" class="card">
+      <view class="row-between">
+        <view class="term-info">
+          <view class="title" style="font-size: 28rpx;">{{item.dateText}} {{item.timeText}}</view>
+          <view class="muted" style="margin-top: 8rpx;">
+            <text wx:if="{{item.termName}}">{{item.termName}} · </text>
+            <text wx:if="{{item.roomName}}">{{item.roomName}} · </text>
+            剩余 {{item.remain}}/{{item.capacity || '不限'}}
+          </view>
+        </view>
+        <button
+          class="btn-mini {{!item.canBook ? 'btn-disabled' : ''}}"
+          size="mini"
+          data-item="{{item}}"
+          bindtap="book"
+        >{{item.canBook ? '免费预约' : '已满'}}</button>
+      </view>
+    </view>
+  </block>
+
+  <view wx:if="{{loading}}" class="empty">加载中...</view>
+  <view wx:elif="{{paidTerms.length === 0 && freeTerms.length === 0 && publicSessions.length === 0 && !hasPurchasedTerms}}" class="empty">暂无在招班期或可预约课次</view>
 </view>

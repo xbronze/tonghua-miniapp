@@ -61,4 +61,21 @@ function assetTypeText(type) {
   return ASSET_TYPE_TEXT[type] || type || ''
 }
 
-module.exports = { fen2yuan, hhmm, friendlyDate, bookingStatusText, assetTypeText }
+/**
+ * 富文本处理：限制图片不超出容器宽度（rich-text 内联节点不支持外部 wxss 选择器，需写入内联样式）
+ */
+function richText(html) {
+  if (!html) {
+    return ''
+  }
+  const style = 'max-width:100%;height:auto;'
+  const styleAttr = /style\s*=\s*(["'])([\s\S]*?)\1/i
+  return String(html).replace(/<img([^>]*)>/gi, (match, attrs) => {
+    if (styleAttr.test(attrs)) {
+      return `<img${attrs.replace(styleAttr, (m, quote, value) => `style=${quote}${style}${value}${quote}`)}>`
+    }
+    return `<img${attrs} style="${style}">`
+  })
+}
+
+module.exports = { fen2yuan, hhmm, friendlyDate, bookingStatusText, assetTypeText, richText }

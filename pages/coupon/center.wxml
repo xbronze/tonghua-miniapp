@@ -1,0 +1,38 @@
+<view class="container">
+  <view wx:if="{{!loggedIn}}" class="empty">
+    <view>登录后查看可领取的优惠券</view>
+    <button class="btn-primary" style="margin-top: 32rpx; width: 320rpx;" bindtap="goLogin">去登录</button>
+  </view>
+
+  <block wx:else>
+    <view class="row-between" style="margin-bottom: 20rpx;">
+      <text class="muted">领取后自动放入「我的卡券」</text>
+      <text class="link" bindtap="goMineCoupons">我的卡券 ›</text>
+    </view>
+
+    <view wx:if="{{loading}}" class="empty">加载中...</view>
+    <view wx:elif="{{templates.length === 0}}" class="empty">暂无可领取的优惠券</view>
+
+    <view wx:for="{{templates}}" wx:key="templateId" class="claim-card">
+      <view class="claim-left">
+        <view class="claim-amount">{{item.amountText}}</view>
+        <view class="claim-condition">{{item.conditionText}}</view>
+      </view>
+      <view class="claim-right">
+        <view class="row-between">
+          <text class="claim-name">{{item.name}}</text>
+          <text class="tag">{{item.typeText}}</text>
+        </view>
+        <view class="muted" style="margin-top: 8rpx;">{{item.scopeText}} · {{item.validText}}</view>
+        <view class="muted" style="margin-top: 4rpx;">{{item.limitText}}</view>
+        <button
+          class="claim-btn"
+          data-id="{{item.templateId}}"
+          data-claimable="{{item.claimable}}"
+          disabled="{{!item.claimable || claimingId === item.templateId}}"
+          bindtap="claim"
+        >{{claimingId === item.templateId ? '领取中...' : item.buttonText}}</button>
+      </view>
+    </view>
+  </block>
+</view>

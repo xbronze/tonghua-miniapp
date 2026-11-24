@@ -1,8 +1,9 @@
-const { get, put } = require('../../utils/request')
+const { get } = require('../../utils/request')
 const icons = require('../../utils/icons')
 const fmt = require('../../utils/format')
+const status = require('../../utils/status')
 
-const DEFAULT_MARQUEE = '欢迎使用桐花社区服务，课程预约请点击下方「社区课程」'
+const DEFAULT_MARQUEE = '欢迎使用桐花社区服务，课程报名与公益预约请点击下方「社区课程」'
 
 Page({
   data: {
@@ -12,7 +13,7 @@ Page({
     loggedIn: false,
     communityName: '',
     unreadCount: 0,
-    notices: [],
+    important: null,
     hotCourses: [],
     marquee: DEFAULT_MARQUEE,
     icons: {
@@ -22,14 +23,7 @@ Page({
       arrow: icons.arrow
     },
     services: [
-      { key: 'course', name: '社区课程', icon: icons.course, available: true },
-      { key: 'term', name: '班期报名', icon: icons.term, available: false },
-      { key: 'activity', name: '活动报名', icon: icons.activity, available: false },
-      { key: 'groupbuy', name: '社区团购', icon: icons.groupbuy, available: false },
-      { key: 'medical', name: '社区医疗', icon: icons.medical, available: false },
-      { key: 'collect', name: '需求采集', icon: icons.collect, available: false },
-      { key: 'card', name: '我的卡包', icon: icons.card, available: true },
-      { key: 'order', name: '我的订单', icon: icons.order, available: true }
+      { key: 'course', name: '社区课程', icon: icons.course, available: true }
     ],
     allService: { key: 'all', name: '全部服务', icon: icons.all },
     banners: [
@@ -37,8 +31,8 @@ Page({
         id: 1,
         key: 'course',
         theme: 'primary',
-        title: '社区服务 · 一站办理',
-        sub: '课程预约、活动报名、便民服务',
+        title: '社区课程 · 一站参与',
+        sub: '班期报名、公益预约、到店上课',
         action: '立即查看社区课程'
       },
       {
@@ -46,7 +40,7 @@ Page({
         key: 'course',
         theme: 'deep',
         title: '社区课程 · 在线选课',
-        sub: '按课次预约，到店出示核销码',
+        sub: '收费班期整期报名，公益课按次预约',
         action: '查看在招课程'
       },
       {
@@ -79,7 +73,7 @@ Page({
       wx.navigateTo({ url: '/pages/community/select' })
       return
     }
-    this.loadNotices()
+    this.loadMessages()
     this.loadHotCourses(communityId)
   },
 
@@ -90,35 +84,27 @@ Page({
           id: c.id,
           name: c.name || '未命名课程',
           coverUrl: c.coverUrl || icons.course,
-          free: c.publicFlag === 1 || Number(c.price || 0) === 0,
-          priceText: c.publicFlag === 1 || Number(c.price || 0) === 0 ? '公益课' : `¥${fmt.fen2yuan(c.price)}`,
-          audience: c.audience || ''
+          priceText: Number(c.price || 0) > 0 ? `参考 ¥${fmt.fen2yuan(c.price)}` : '详见班期',
+          audience: c.audience ? status.audienceText(c.audience) : '不限'
         }))
         this.setData({ hotCourses: rows })
       })
       .catch(() => this.setData({ hotCourses: [] }))
   },
 
-  loadNotices() {
+  loadMessages() {
     if (!wx.getStorageSync('token')) {
-      this.setData({ notices: [], unreadCount: 0, marquee: DEFAULT_MARQUEE })
+      this.setData({ important: null, unreadCount: 0, marquee: DEFAULT_MARQUEE })
       return
     }
     Promise.all([
-      get('/api/user/notify/my', { pageNum: 1, pageSize: 3 }, { silent: true }).catch(() => null),
-      get('/api/user/notify/unread', {}, { silent: true }).catch(() => 0)
-    ]).then(([page, unread]) => {
-      const rows = ((page && page.rows) || []).map((n) => ({
-        id: n.id,
-        title: n.title || n.content || '通知',
-        content: n.content || '',
-        dateText: String(n.createdAt || '').slice(5, 10),
-        unread: n.readFlag === 0
-      }))
+      get('/api/user/msg/important', {}, { silent: true }).catch(() => null),
+      get('/api/user/msg/unread', {}, { silent: true }).catch(() => 0)
+    ]).then(([important, unread]) => {
       this.setData({
-        notices: rows,
+        important: important || null,
         unreadCount: Number(unread) || 0,
-        marquee: rows.length > 0 ? rows[0].title : DEFAULT_MARQUEE
+        marquee: important && important.title ? important.title : DEFAULT_MARQUEE
       })
     })
   },
@@ -132,34 +118,16 @@ Page({
       wx.navigateTo({ url: '/pages/login/login' })
       return
     }
-    const count = this.data.unreadCount
-    wx.showToast({ title: count > 0 ? `共 ${count} 条未读通知` : '暂无未读通知', icon: 'none' })
+    wx.navigateTo({ url: '/pages/msg/list' })
   },
 
   onMarqueeTap() {
-    this.openNotice(this.data.notices[0])
-  },
-
-  onNoticeTap(e) {
-    this.openNotice(e.currentTarget.dataset.item)
-  },
-
-  openNotice(notice) {
-    if (!notice || !notice.id) {
-      wx.showToast({ title: '暂无公告详情', icon: 'none' })
+    const important = this.data.important
+    if (!important || !important.id) {
+      wx.showToast({ title: '暂无重要公告', icon: 'none' })
       return
     }
-    if (notice.unread) {
-      put(`/api/user/notify/${notice.id}/read`, {}, { silent: true })
-        .then(() => this.loadNotices())
-        .catch(() => {})
-    }
-    wx.showModal({
-      title: notice.title,
-      content: notice.content || '暂无详情',
-      showCancel: false,
-      confirmText: '知道了'
-    })
+    wx.navigateTo({ url: `/pages/msg/detail?id=${important.id}` })
   },
 
   onServiceTap(e) {

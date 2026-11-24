@@ -1,0 +1,15 @@
+<view class="page" wx:if="{{info}}">
+  <view class="header">
+    <view class="title">{{info.title}}</view>
+    <view class="meta">
+      <text class="type">{{info.typeName}}</text>
+      <text class="time">{{info.timeText}}</text>
+    </view>
+  </view>
+
+  <view class="content card">
+    <rich-text nodes="{{content}}"></rich-text>
+  </view>
+
+  <view wx:if="{{info.jumpUrl}}" class="jump-btn" bindtap="onJump">查看相关业务</view>
+</view>

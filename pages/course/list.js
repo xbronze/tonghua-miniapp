@@ -1,5 +1,6 @@
 const { get } = require('../../utils/request')
 const fmt = require('../../utils/format')
+const status = require('../../utils/status')
 
 Page({
   data: {
@@ -55,8 +56,9 @@ Page({
         const rows = (page && page.rows) || []
         const list = rows.map((c) => ({
           ...c,
-          priceText: c.price > 0 ? `¥${fmt.fen2yuan(c.price)}` : '免费',
-          audienceText: this.audienceText(c.audience)
+          priceText: Number(c.price || 0) > 0 ? `参考 ¥${fmt.fen2yuan(c.price)}` : '费用以班期为准',
+          categoryText: c.category ? status.categoryText(c.category) : '',
+          audienceText: c.audience ? status.audienceText(c.audience) : '不限'
         }))
         this.setData({
           courses: reset ? list : this.data.courses.concat(list),
@@ -65,11 +67,6 @@ Page({
       })
       .catch(() => {})
       .finally(() => this.setData({ loading: false }))
-  },
-
-  audienceText(audience) {
-    const map = { CHILD: '少儿', ADULT: '成人', ELDER: '老年', ALL: '不限' }
-    return map[audience] || ''
   },
 
   goDetail(e) {
