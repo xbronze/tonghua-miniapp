@@ -1,3 +1,217 @@
+/* 预约名单页样式 */
 .page {
+  padding-bottom: 48rpx;
+}
+
+/* 课程头 */
+.head-card {
+  border-radius: 24rpx;
   padding: 32rpx;
+  margin-bottom: 24rpx;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
+  box-shadow: 0 8rpx 24rpx rgba(27, 90, 194, 0.3);
+  color: #FFFFFF;
+}
+
+.head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.head-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.head-top .tag {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.head-meta {
+  margin-top: 12rpx;
+  font-size: var(--fs-sub);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 到课率进度条 */
+.progress-wrap {
+  margin-top: 28rpx;
+}
+
+.progress-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-sub);
+}
+
+.progress-label {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.progress-num {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  margin-top: 14rpx;
+  height: 16rpx;
+  border-radius: 8rpx;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 8rpx;
+  background: #FFD54A;
+  transition: width 0.3s ease;
+}
+
+/* 待签到提示 */
+.pending-tip {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx;
+  margin-bottom: 24rpx;
+  border-radius: 16rpx;
+  background: #FFF4E6;
+  color: #C96A00;
+  font-size: var(--fs-sub);
+}
+
+.pending-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 12rpx;
+}
+
+.pending-arrow {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+/* 状态筛选 */
+.tabs {
+  display: flex;
+  margin-bottom: 24rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 8rpx;
+  box-shadow: 0 4rpx 16rpx rgba(27, 90, 194, 0.06);
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: 12rpx;
+  font-size: var(--fs-sub);
+  color: var(--color-text-sub);
+}
+
+.tab.active {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* 学员卡 */
+.student-card {
+  padding: 28rpx;
+}
+
+.student-head {
+  display: flex;
+  align-items: center;
+}
+
+.student-avatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+  font-size: var(--fs-title);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.student-info {
+  margin-left: 20rpx;
+  flex: 1;
+  min-width: 0;
+}
+
+.student-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.student-name {
+  font-size: var(--fs-body);
+  font-weight: 600;
+}
+
+.student-related {
+  display: block;
+  margin-top: 4rpx;
+  color: var(--color-text-aux);
+  font-size: var(--fs-aux);
+}
+
+.student-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid var(--color-line);
+}
+
+.student-tags {
+  display: flex;
+  align-items: center;
+}
+
+.checkin-time {
+  margin-left: 12rpx;
+  color: var(--color-success);
+  font-size: var(--fs-aux);
+}
+
+.checkin-btn {
+  min-width: 160rpx;
+}
+
+.reapply-btn {
+  color: var(--color-primary);
+  font-size: var(--fs-sub);
+}
+
+/* 补充标签色 */
+.tag-primary {
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+}
+
+.tag-success {
+  background: #E8F7EF;
+  color: var(--color-success);
+}
+
+.tag-warning {
+  background: #FFF4E6;
+  color: #C96A00;
 }

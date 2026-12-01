@@ -1,0 +1,25 @@
+<view class="page">
+  <!-- 按日期分组的未来课次 -->
+  <view wx:for="{{groups}}" wx:key="date" wx:for-item="group" class="date-group">
+    <view class="group-head">
+      <text class="group-title">{{group.title}}</text>
+      <text wx:if="{{group.badge}}" class="group-badge">{{group.badge}}</text>
+      <text class="group-count">{{group.list.length}} 节</text>
+    </view>
+    <view wx:for="{{group.list}}" wx:key="id" class="card session-card" bindtap="goRoster" data-id="{{item.id}}">
+      <view class="session-head">
+        <view class="session-title">{{item.timeText}} · {{item.courseName || '未命名课程'}}</view>
+        <text class="tag {{item.statusInfo.cls}}">{{item.statusInfo.text}}</text>
+      </view>
+      <view class="session-meta">
+        <text class="session-place">{{item.placeText || '地点待定'}}</text>
+        <text class="session-count">已约 {{item.booked || 0}} / 容量 {{item.capacity || 0}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{isEmpty}}" class="empty">
+    <view class="empty-icon">🗓️</view>
+    <view>近期暂无排课</view>
+  </view>
+</view>

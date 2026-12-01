@@ -1,14 +1,38 @@
 <view class="page">
-  <view wx:for="{{list}}" wx:key="id" class="card" bindtap="goDetail">
-    <view class="row between">
-      <view style="font-weight: 600;">{{item.dateText}} · {{item.courseName}}</view>
-      <text class="cell-arrow">›</text>
+  <!-- 课时汇总 -->
+  <view class="totals-card">
+    <view class="totals-header">授课统计（最近 50 节）</view>
+    <view class="totals-row">
+      <view class="totals-item">
+        <text class="totals-num">{{totals.sessions}}</text>
+        <text class="totals-label">课时</text>
+      </view>
+      <view class="totals-item">
+        <text class="totals-num num-ok">{{totals.attended}}</text>
+        <text class="totals-label">到课人次</text>
+      </view>
+      <view class="totals-item">
+        <text class="totals-num num-error">{{totals.absent}}</text>
+        <text class="totals-label">缺勤人次</text>
+      </view>
     </view>
-    <view class="sub">{{item.timeText}}</view>
-    <view class="row" style="margin-top: 12rpx;">
-      <text class="tag tag-success">到课 {{item.attended}}</text>
-      <text class="tag tag-error">缺勤 {{item.absent}}</text>
+  </view>
+
+  <!-- 记录列表 -->
+  <view wx:for="{{list}}" wx:key="id" class="card record-card" bindtap="goDetail">
+    <view class="record-date">
+      <text class="record-monthday">{{item.monthDay}}</text>
+      <text class="record-weekday">{{item.weekday}}</text>
     </view>
+    <view class="record-body">
+      <view class="record-course">{{item.courseName || '未命名课程'}}</view>
+      <view class="record-time">{{item.timeText}}</view>
+      <view class="record-tags">
+        <text class="tag tag-success">到课 {{item.attended}}</text>
+        <text class="tag tag-error">缺勤 {{item.absent}}</text>
+      </view>
+    </view>
+    <text class="record-arrow">›</text>
   </view>
 
   <view wx:if="{{!list.length}}" class="empty">暂无授课记录</view>

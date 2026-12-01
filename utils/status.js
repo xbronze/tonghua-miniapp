@@ -9,6 +9,13 @@ const BOOKING = {
   ABSENT: { text: '缺勤', cls: 'tag-error' }
 }
 
+const SESSION = {
+  OPEN: { text: '待上课', cls: 'tag-primary' },
+  FULL: { text: '已约满', cls: 'tag-warning' },
+  FINISHED: { text: '已结束', cls: 'tag-gray' },
+  CANCELLED: { text: '已取消', cls: 'tag-gray' }
+}
+
 const ASSET = {
   ACTIVE: { text: '生效中', cls: 'tag-success' },
   USED_UP: { text: '已用完', cls: 'tag-gray' },
@@ -42,6 +49,7 @@ function joinLabels(map, value) {
 
 module.exports = {
   booking: key => fallback(BOOKING, key),
+  session: key => fallback(SESSION, key),
   asset: key => fallback(ASSET, key),
   commission: key => fallback(COMMISSION, key),
   messageType: key => MESSAGE_TYPE[key] || key,

@@ -36,9 +36,11 @@ App({
       accountId: data.accountId,
       phone: data.phone,
       realName: data.realName,
+      avatarUrl: data.avatarUrl,
       communityId: data.communityId,
       communityName: data.communityName,
-      status: data.status
+      status: data.status,
+      roles: data.roles || []
     }
     wx.setStorageSync('account', account)
     this.globalData.account = account

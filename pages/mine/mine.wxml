@@ -17,6 +17,17 @@
       <view class="arrow">›</view>
     </view>
 
+    <!-- 教师工作台入口：仅教师角色可见 -->
+    <view wx:if="{{isTeacher}}" class="card">
+      <view class="row-between list-item" style="border-bottom: none;" bindtap="goTeacher">
+        <view>
+          <text>教师工作台</text>
+          <view class="muted" style="margin-top: 4rpx;">课表、点名核销、历史授课</view>
+        </view>
+        <view class="arrow">›</view>
+      </view>
+    </view>
+
     <view class="card">
       <view class="row-between list-item" bindtap="goCoupon">
         <text>我的卡券</text>

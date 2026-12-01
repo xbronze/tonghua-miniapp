@@ -5,20 +5,28 @@ Page({
     loggedIn: false,
     account: null,
     communityName: '',
-    large: false
+    large: false,
+    isTeacher: false
   },
 
   onShow() {
     const loggedIn = !!wx.getStorageSync('token')
+    const account = wx.getStorageSync('account') || null
     this.setData({
       loggedIn,
       large: !!wx.getStorageSync('largeFont'),
-      account: wx.getStorageSync('account') || null,
-      communityName: wx.getStorageSync('communityName') || ''
+      account,
+      communityName: wx.getStorageSync('communityName') || '',
+      isTeacher: this.checkTeacher(account)
     })
     if (loggedIn) {
       this.loadMe()
     }
+  },
+
+  // 是否具有教师角色
+  checkTeacher(account) {
+    return !!(account && Array.isArray(account.roles) && account.roles.includes('TEACHER'))
   },
 
   toggleLarge(e) {
@@ -30,13 +38,17 @@ Page({
   loadMe() {
     get('/api/user/auth/me', {}, { silent: true })
       .then((account) => {
-        this.setData({ account })
+        this.setData({ account, isTeacher: this.checkTeacher(account) })
         wx.setStorageSync('account', account)
         if (account.communityName) {
           wx.setStorageSync('communityName', account.communityName)
         }
       })
       .catch(() => {})
+  },
+
+  goTeacher() {
+    wx.navigateTo({ url: '/package-teacher/workbench/index' })
   },
 
   goLogin() {

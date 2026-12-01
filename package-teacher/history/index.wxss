@@ -1,3 +1,124 @@
+/* 历史授课页样式 */
 .page {
-  padding: 32rpx;
+  padding-bottom: 48rpx;
+}
+
+/* 课时汇总 */
+.totals-card {
+  border-radius: 24rpx;
+  padding: 28rpx 32rpx 32rpx;
+  margin-bottom: 24rpx;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-deep) 100%);
+  box-shadow: 0 8rpx 24rpx rgba(27, 90, 194, 0.3);
+  color: #FFFFFF;
+}
+
+.totals-header {
+  font-size: var(--fs-sub);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.totals-row {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+}
+
+.totals-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.totals-num {
+  font-size: var(--fs-number);
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.num-ok {
+  color: #FFD54A;
+}
+
+.num-error {
+  color: #FFB3AE;
+}
+
+.totals-label {
+  margin-top: 8rpx;
+  font-size: var(--fs-aux);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 记录卡 */
+.record-card {
+  display: flex;
+  align-items: center;
+  padding: 28rpx;
+}
+
+.record-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 112rpx;
+  flex-shrink: 0;
+  padding: 12rpx 0;
+  border-radius: 16rpx;
+  background: var(--color-primary-bg);
+}
+
+.record-monthday {
+  font-size: var(--fs-title);
+  font-weight: 600;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.record-weekday {
+  margin-top: 4rpx;
+  font-size: var(--fs-aux);
+  color: var(--color-text-sub);
+}
+
+.record-body {
+  flex: 1;
+  min-width: 0;
+  margin-left: 24rpx;
+}
+
+.record-course {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.record-time {
+  margin-top: 4rpx;
+  color: var(--color-text-sub);
+  font-size: var(--fs-sub);
+}
+
+.record-tags {
+  display: flex;
+  margin-top: 14rpx;
+}
+
+.record-arrow {
+  margin-left: 12rpx;
+  color: var(--color-placeholder);
+  font-size: var(--fs-lg);
+}
+
+/* 补充标签色 */
+.tag-success {
+  background: #E8F7EF;
+  color: var(--color-success);
+}
+
+.tag-error {
+  background: #FDECEB;
+  color: var(--color-error);
 }

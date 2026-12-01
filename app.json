@@ -59,5 +59,17 @@
   },
   "style": "v2",
   "lazyCodeLoading": "requiredComponents",
+  "subpackages": [
+    {
+      "root": "package-teacher",
+      "pages": [
+        "workbench/index",
+        "upcoming/index",
+        "roster/index",
+        "checkin/index",
+        "history/index"
+      ]
+    }
+  ],
   "sitemapLocation": "sitemap.json"
 }

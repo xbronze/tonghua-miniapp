@@ -1,36 +1,106 @@
 <view class="page">
-  <!-- 快捷入口 -->
-  <view class="grid-3" style="margin-bottom: 32rpx;">
-    <view class="quick-item" bindtap="goScan">
-      <view class="quick-icon">📷</view>
-      <view>扫码核销</view>
-    </view>
-    <view class="quick-item" bindtap="goMyCourses">
-      <view class="quick-icon">📚</view>
-      <view>我的课程</view>
+  <!-- 问候区 -->
+  <view class="greeting">
+    <image wx:if="{{account.avatarUrl}}" class="avatar" src="{{account.avatarUrl}}" mode="aspectFill" />
+    <view wx:else class="avatar avatar-fallback">{{nameInitial}}</view>
+    <view class="greeting-info">
+      <view class="greeting-name-row">
+        <text class="greeting-name">{{account.realName || '老师'}}</text>
+        <text class="greeting-badge">教师</text>
+      </view>
+      <text class="greeting-text">{{greeting}}，祝今天教学顺利</text>
     </view>
   </view>
 
-  <!-- 日期切换 -->
-  <view class="row between card">
-    <text class="cell-arrow" bindtap="prev">‹</text>
-    <text style="font-weight: 600;">{{dateLabel}}</text>
-    <text class="cell-arrow" bindtap="next">›</text>
+  <!-- 本周日期条 -->
+  <scroll-view class="date-strip" scroll-x show-scrollbar="{{false}}">
+    <view
+      wx:for="{{days}}"
+      wx:key="key"
+      class="date-item {{item.active ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="pickDay"
+    >
+      <text class="date-label">{{item.isToday ? '今天' : item.label}}</text>
+      <text class="date-day">{{item.day}}</text>
+      <view wx:if="{{item.isToday}}" class="date-dot"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 数据概览 -->
+  <view class="stats-card">
+    <view class="stat">
+      <text class="stat-num">{{stats.total}}</text>
+      <text class="stat-label">课次</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat">
+      <text class="stat-num stat-warn">{{stats.pending}}</text>
+      <text class="stat-label">待签到</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat">
+      <text class="stat-num stat-ok">{{stats.arrived}}</text>
+      <text class="stat-label">已到课</text>
+    </view>
   </view>
 
-  <!-- 今日课表 -->
-  <view class="section-title">课表</view>
-  <view wx:for="{{sessions}}" wx:key="id" class="card" bindtap="goRoster" data-id="{{item.id}}">
-    <view class="row between">
-      <view style="font-weight: 600;">{{item.timeText}} · {{item.courseName}}</view>
+  <!-- 快捷操作 -->
+  <view class="actions">
+    <view class="action-scan" bindtap="goScan">
+      <image class="action-icon" src="{{icons.scanWhite}}" />
+      <text class="action-text">扫码核销</text>
+    </view>
+    <view class="action-item" bindtap="goUpcoming">
+      <image class="action-icon" src="{{icons.term}}" />
+      <text class="action-text">我的课程</text>
+    </view>
+    <view class="action-item" bindtap="goMyCourses">
+      <image class="action-icon" src="{{icons.history}}" />
+      <text class="action-text">历史授课</text>
+    </view>
+  </view>
+
+  <!-- 课表 -->
+  <view class="section-title">课表安排</view>
+
+  <!-- 主推课次卡 -->
+  <view wx:if="{{hero}}" class="hero-card" bindtap="goRoster" data-id="{{hero.id}}">
+    <view class="hero-top">
+      <view class="hero-time-row">
+        <image class="hero-meta-icon" src="{{icons.clockWhite}}" />
+        <text class="hero-time">{{hero.timeText}}</text>
+      </view>
+      <text class="hero-tag">{{hero.statusInfo.text}}</text>
+    </view>
+    <view class="hero-course">{{hero.courseName || '未命名课程'}}</view>
+    <view class="hero-meta">
+      <view class="hero-meta-item">
+        <image class="hero-meta-icon" src="{{icons.locationWhite}}" />
+        <text>{{hero.placeText || '待定'}}</text>
+      </view>
+      <view class="hero-meta-item">
+        <image class="hero-meta-icon" src="{{icons.usersWhite}}" />
+        <text>已到 {{hero.arrived || 0}} / 已约 {{hero.booked || 0}}</text>
+      </view>
+    </view>
+    <view class="hero-btn">进入名单</view>
+  </view>
+
+  <!-- 其余课次 -->
+  <view wx:for="{{rest}}" wx:key="id" class="card session-card" bindtap="goRoster" data-id="{{item.id}}">
+    <view class="session-head">
+      <view class="session-title">{{item.timeText}} · {{item.courseName || '未命名课程'}}</view>
       <text class="tag {{item.statusInfo.cls}}">{{item.statusInfo.text}}</text>
     </view>
-    <view class="sub">{{item.placeText}}</view>
-    <view class="row between" style="margin-top: 16rpx;">
-      <text class="sub">已约 {{item.booked}} / {{item.capacity}}</text>
-      <view class="btn-ghost btn-sm">进入名单</view>
+    <view class="session-meta">
+      <text class="session-place">{{item.placeText || '地点待定'}}</text>
+      <text class="session-count">已到 {{item.arrived || 0}} / 已约 {{item.booked || 0}} / 容量 {{item.capacity || 0}}</text>
     </view>
   </view>
 
-  <view wx:if="{{isEmpty}}" class="empty">当日无课</view>
+  <view wx:if="{{isEmpty}}" class="empty">
+    <view class="empty-icon">📅</view>
+    <view>当日无课</view>
+  </view>
 </view>
