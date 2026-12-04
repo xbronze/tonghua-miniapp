@@ -67,6 +67,10 @@ Page({
       .finally(() => this.setData({ loading: false }))
   },
 
+  goStore() {
+    wx.navigateTo({ url: '/pages/asset/store' })
+  },
+
   goLogin() {
     wx.navigateTo({ url: '/pages/login/login' })
   }

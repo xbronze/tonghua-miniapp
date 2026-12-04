@@ -37,6 +37,10 @@
         <text>我的卡包</text>
         <text class="muted">次卡、月卡统一管理 ›</text>
       </view>
+      <view class="row-between list-item" bindtap="goRecharge">
+        <text>余额充值</text>
+        <text class="muted">查看余额、充值优惠 ›</text>
+      </view>
       <view class="row-between list-item">
         <text>微信绑定</text>
         <view class="row">

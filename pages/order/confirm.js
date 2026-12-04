@@ -50,8 +50,9 @@ Page({
     this.setData({
       orderType,
       orderTypeText: ORDER_TYPE_TEXT[orderType] || orderType,
-      bizId: options.bizId ? Number(options.bizId) : null,
-      termId: options.termId ? Number(options.termId) : null,
+      // 雪花 ID 必须保持字符串透传，Number() 转换会丢失精度
+      bizId: options.bizId || null,
+      termId: options.termId || null,
       title,
       goodsAmount,
       goodsAmountText: fmt.fen2yuan(goodsAmount)
@@ -108,7 +109,7 @@ Page({
   },
 
   selectCoupon(e) {
-    this.setData({ selectedCouponId: Number(e.currentTarget.dataset.id) })
+    this.setData({ selectedCouponId: e.currentTarget.dataset.id })
     this.calc()
   },
 
@@ -147,7 +148,7 @@ Page({
     const { orderType, bizId, termId, selectedCouponId } = this.data
     this.setData({ submitting: true })
     post('/api/user/trade/order', {
-      communityId: Number(communityId),
+      communityId,
       orderType,
       bizId,
       termId,

@@ -107,9 +107,5 @@ Page({
 
   goLogin() {
     wx.navigateTo({ url: '/pages/login/login' })
-  },
-
-  goMineCoupons() {
-    wx.navigateTo({ url: '/pages/coupon/index' })
   }
 })

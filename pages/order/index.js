@@ -1,4 +1,4 @@
-const { get, put } = require('../../utils/request')
+const { get, put, post } = require('../../utils/request')
 const fmt = require('../../utils/format')
 
 const ORDER_TYPE_TEXT = {
@@ -108,9 +108,40 @@ Page({
         status: o.status,
         statusText: ORDER_STATUS_TEXT[o.status] || o.status,
         createdText: (o.createdAt || '').slice(0, 16),
+        canPay: o.status === 'PENDING',
+        canCancel: o.status === 'PENDING',
         sortTime: o.createdAt || ''
       })))
       .catch(() => [])
+  },
+
+  // 待支付订单继续支付（模拟支付）
+  payOrder(e) {
+    const id = e.currentTarget.dataset.id
+    post(`/api/user/trade/order/${id}/pay`)
+      .then(() => {
+        wx.showToast({ title: '支付成功', icon: 'success' })
+        this.loadAll()
+      })
+      .catch(() => {})
+  },
+
+  // 取消待支付订单
+  cancelOrderTap(e) {
+    const id = e.currentTarget.dataset.id
+    wx.showModal({
+      title: '取消订单',
+      content: '确定取消该待支付订单？',
+      success: (res) => {
+        if (!res.confirm) {
+          return
+        }
+        put(`/api/user/trade/order/${id}/cancel`).then(() => {
+          wx.showToast({ title: '已取消', icon: 'success' })
+          this.loadAll()
+        }).catch(() => {})
+      }
+    })
   },
 
   cancelBooking(e) {

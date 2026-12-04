@@ -1,3 +1,11 @@
 .inactive {
   opacity: 0.6;
 }
+
+.store-btn {
+  width: 180rpx;
+  height: 72rpx;
+  font-size: 26rpx;
+  margin: 0;
+  flex-shrink: 0;
+}

@@ -21,6 +21,7 @@
     </view>
 
     <view wx:if="{{loading}}" class="empty">加载中...</view>
+    <view wx:elif="{{loadError}}" class="empty">{{loadError}}</view>
     <view wx:elif="{{coupons.length === 0}}" class="empty">暂无优惠券</view>
 
     <view

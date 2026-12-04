@@ -18,7 +18,10 @@
     bindtap="select"
   >
     <view class="row between">
-      <view class="money-big">{{item.amountText}}</view>
+      <view>
+        <view class="weak" wx:if="{{item.name}}">{{item.name}}</view>
+        <view class="money-big">{{item.amountText}}</view>
+      </view>
       <text class="tag {{item.giftFen ? 'tag-warning' : 'tag-gray'}}">{{item.giftText}}</text>
     </view>
   </view>

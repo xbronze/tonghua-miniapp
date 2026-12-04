@@ -34,11 +34,20 @@
         <view wx:else class="card">
           <view class="row-between">
             <view class="title" style="font-size: 30rpx;">{{item.typeText}}</view>
-            <text class="tag tag-gray">{{item.statusText}}</text>
+            <text class="tag {{item.status === 'PENDING' ? 'tag-warning' : 'tag-gray'}}">{{item.statusText}}</text>
           </view>
           <view class="row-between" style="margin-top: 10rpx;">
             <text class="muted">{{item.createdText}}</text>
             <text class="price">{{item.amountText}}</text>
+          </view>
+          <view class="row-between" style="margin-top: 8rpx;">
+            <text class="muted">单号 {{item.orderNo}}</text>
+            <view class="row">
+              <view wx:if="{{item.canCancel}}" class="btn-ghost op-btn"
+                data-id="{{item.id}}" bindtap="cancelOrderTap">取消订单</view>
+              <view wx:if="{{item.canPay}}" class="btn-mini op-btn" style="margin-left: 16rpx;"
+                data-id="{{item.id}}" bindtap="payOrder">去支付</view>
+            </view>
           </view>
         </view>
       </block>
@@ -61,8 +70,8 @@
         </view>
         <view class="row-between" style="margin-top: 18rpx;">
           <text class="muted">单号 {{item.bookingNo}}</text>
-          <button wx:if="{{item.canCancel}}" class="btn-mini-ghost" size="mini"
-            data-id="{{item.id}}" bindtap="cancelBooking">取消预约</button>
+          <view wx:if="{{item.canCancel}}" class="btn-ghost op-btn"
+            data-id="{{item.id}}" bindtap="cancelBooking">取消预约</view>
         </view>
       </view>
     </block>
@@ -73,13 +82,21 @@
       <view wx:for="{{orders}}" wx:key="id" class="card">
         <view class="row-between">
           <view class="title" style="font-size: 30rpx;">{{item.typeText}}</view>
-          <text class="tag tag-gray">{{item.statusText}}</text>
+          <text class="tag {{item.status === 'PENDING' ? 'tag-warning' : 'tag-gray'}}">{{item.statusText}}</text>
         </view>
         <view class="row-between" style="margin-top: 10rpx;">
           <text class="muted">{{item.createdText}}</text>
           <text class="price">{{item.amountText}}</text>
         </view>
-        <view class="muted" style="margin-top: 8rpx;">单号 {{item.orderNo}}</view>
+        <view class="row-between" style="margin-top: 8rpx;">
+          <text class="muted">单号 {{item.orderNo}}</text>
+          <view class="row">
+            <view wx:if="{{item.canCancel}}" class="btn-ghost op-btn"
+              data-id="{{item.id}}" bindtap="cancelOrderTap">取消订单</view>
+            <view wx:if="{{item.canPay}}" class="btn-mini op-btn" style="margin-left: 16rpx;"
+              data-id="{{item.id}}" bindtap="payOrder">去支付</view>
+          </view>
+        </view>
       </view>
     </block>
 

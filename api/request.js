@@ -1,9 +1,8 @@
-// 网络请求封装：token 注入、401 静默重登、统一错误处理
-// 对接 RuoYi-Vue-Plus 后端：POST /auth/xcxLogin（grantType=xcx）
+// 网络请求封装：token 注入、401 清理登录态并跳登录页、统一错误处理
+// 与 utils/request.js 保持一致：token 存储键为 'token'，后端未登录异常返回 HTTP 200 + code 401
 const config = require('../config')
 
-const TOKEN_KEY = 'th_token'
-let refreshingPromise = null
+const TOKEN_KEY = 'token'
 
 function getToken() {
   return wx.getStorageSync(TOKEN_KEY) || ''
@@ -15,76 +14,49 @@ function setToken(token) {
 
 function clearToken() {
   wx.removeStorageSync(TOKEN_KEY)
+  wx.removeStorageSync('account')
 }
 
-function getWxCode() {
+function request(options) {
+  const { method = 'GET', data = {} } = options
   return new Promise((resolve, reject) => {
-    wx.login({ success: res => resolve(res.code), fail: reject })
-  })
-}
-
-function rawRequest(options) {
-  return new Promise((resolve, reject) => {
+    const header = Object.assign({ 'content-type': 'application/json' }, options.header)
+    const token = getToken()
+    if (token) {
+      // 后端 Sa-Token 配置了 token-prefix: Bearer，必须携带前缀
+      header.Authorization = 'Bearer ' + token
+    }
     wx.request({
       url: config.baseUrl + options.url,
-      method: options.method || 'GET',
-      data: options.data || {},
-      header: Object.assign(
-        { 'content-type': 'application/json', Authorization: 'Bearer ' + getToken() },
-        options.header
-      ),
-      success: resolve,
-      fail: err => reject(new Error(err.errMsg || '网络请求失败'))
+      method,
+      data,
+      header,
+      success(res) {
+        const body = res.data || {}
+        // 后端未登录异常返回 HTTP 200 + 业务码 401，两种情况都按未登录处理
+        if (res.statusCode === 401 || body.code === 401) {
+          clearToken()
+          wx.showToast({ title: '请先登录', icon: 'none' })
+          setTimeout(() => {
+            wx.navigateTo({ url: '/pages/login/login' })
+          }, 400)
+          reject(body)
+          return
+        }
+        if (res.statusCode !== 200 || body.code !== 200) {
+          const msg = (body && body.msg) || '请求失败'
+          wx.showToast({ title: msg, icon: 'none' })
+          reject(new Error(msg))
+          return
+        }
+        resolve(body.data)
+      },
+      fail(err) {
+        wx.showToast({ title: '网络异常，请稍后重试', icon: 'none' })
+        reject(err)
+      }
     })
   })
 }
 
-// wx.login 换 code，POST /auth/xcxLogin 换 token
-async function silentLogin() {
-  const code = await getWxCode()
-  const res = await rawRequest({
-    url: '/auth/xcxLogin',
-    method: 'POST',
-    data: {
-      code,
-      tenantId: config.tenantId,
-      clientId: config.clientId,
-      grantType: 'xcx'
-    }
-  })
-  const body = res.data
-  if (res.statusCode !== 200 || body.code !== 200) {
-    throw new Error((body && body.msg) || '登录失败，请重试')
-  }
-  setToken(body.data.access_token || body.data.accessToken)
-  return body.data
-}
-
-// 并发去重的静默重登：清 token -> 重新 silentLogin，所有等待者共享同一次刷新
-function relogin() {
-  if (!refreshingPromise) {
-    clearToken()
-    refreshingPromise = silentLogin().finally(() => {
-      refreshingPromise = null
-    })
-  }
-  return refreshingPromise
-}
-
-// 业务请求主入口：401 自动重登并重放一次；业务码非 200 统一 toast 后抛错
-async function request(options) {
-  let res = await rawRequest(options)
-  if (res.statusCode === 401) {
-    await relogin()
-    res = await rawRequest(options)
-  }
-  const body = res.data
-  if (res.statusCode !== 200 || body.code !== 200) {
-    const msg = (body && body.msg) || '请求失败'
-    wx.showToast({ title: msg, icon: 'none' })
-    throw new Error(msg)
-  }
-  return body.data
-}
-
-module.exports = { request, rawRequest, silentLogin, relogin, getToken, setToken, clearToken }
+module.exports = { request, getToken, setToken, clearToken }

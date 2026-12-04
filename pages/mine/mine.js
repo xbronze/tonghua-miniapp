@@ -67,6 +67,10 @@ Page({
     wx.navigateTo({ url: '/pages/coupon/index' })
   },
 
+  goRecharge() {
+    wx.navigateTo({ url: '/package-student/recharge/index' })
+  },
+
   bindWechat() {
     wx.login({
       success: (res) => {

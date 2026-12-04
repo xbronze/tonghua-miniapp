@@ -5,10 +5,7 @@
   </view>
 
   <block wx:else>
-    <view class="row-between" style="margin-bottom: 20rpx;">
-      <text class="muted">领取后自动放入「我的卡券」</text>
-      <text class="link" bindtap="goMineCoupons">我的卡券 ›</text>
-    </view>
+    <view class="muted" style="margin-bottom: 20rpx;">领取后自动放入「我的卡券」</view>
 
     <view wx:if="{{loading}}" class="empty">加载中...</view>
     <view wx:elif="{{templates.length === 0}}" class="empty">暂无可领取的优惠券</view>

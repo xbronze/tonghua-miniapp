@@ -11,6 +11,7 @@
     "pages/coupon/center",
     "pages/term/list",
     "pages/asset/my",
+    "pages/asset/store",
     "pages/mine/mine",
     "pages/profile/profile",
     "pages/login/login",
@@ -68,6 +69,12 @@
         "roster/index",
         "checkin/index",
         "history/index"
+      ]
+    },
+    {
+      "root": "package-student",
+      "pages": [
+        "recharge/index"
       ]
     }
   ],

@@ -5,6 +5,10 @@
   </view>
 
   <block wx:else>
+    <view class="row-between" style="margin-bottom: 20rpx;">
+      <text class="title" style="font-size: 32rpx;">我的权益卡</text>
+      <view class="btn-primary store-btn" bindtap="goStore">去购买</view>
+    </view>
     <view wx:if="{{assets.length === 0 && !loading}}" class="empty">暂无权益卡</view>
 
     <view wx:for="{{assets}}" wx:key="id" class="card {{item.active ? '' : 'inactive'}}">

@@ -1,0 +1,18 @@
+<view class="container">
+  <view wx:if="{{products.length === 0 && !loading}}" class="empty">当前社区暂无在售卡种</view>
+
+  <view wx:for="{{products}}" wx:key="id" class="card">
+    <view class="row-between">
+      <view class="title" style="font-size: 30rpx;">{{item.name}}</view>
+      <text class="tag">{{item.typeText}}</text>
+    </view>
+    <view class="muted" style="margin-top: 10rpx;">{{item.descText}}</view>
+    <view wx:if="{{item.remark}}" class="muted" style="margin-top: 6rpx;">{{item.remark}}</view>
+    <view class="row-between" style="margin-top: 18rpx;">
+      <text class="price">{{item.priceText}}</text>
+      <view class="btn-primary buy-btn" data-id="{{item.id}}" bindtap="buy">立即购买</view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="muted" style="text-align: center; padding: 24rpx;">加载中...</view>
+</view>

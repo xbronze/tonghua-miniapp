@@ -1,0 +1,8 @@
+/* 卡种商品列表页样式 */
+.buy-btn {
+  width: 200rpx;
+  height: 72rpx;
+  font-size: 26rpx;
+  margin: 0;
+  flex-shrink: 0;
+}

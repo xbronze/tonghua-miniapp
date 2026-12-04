@@ -24,7 +24,8 @@ Page({
     ],
     active: 'UNUSED',
     coupons: [],
-    loading: false
+    loading: false,
+    loadError: ''
   },
 
   onShow() {
@@ -51,7 +52,7 @@ Page({
   },
 
   load() {
-    this.setData({ loading: true })
+    this.setData({ loading: true, loadError: '' })
     return get('/api/user/trade/coupon/my', {
       status: this.data.active,
       pageNum: 1,
@@ -61,7 +62,10 @@ Page({
         const list = ((page && page.rows) || []).map((item) => this.decorate(item))
         this.setData({ coupons: list })
       })
-      .catch(() => this.setData({ coupons: [] }))
+      .catch(() => this.setData({
+        coupons: [],
+        loadError: '加载失败，登录状态可能已失效，请退出后重新登录'
+      }))
       .finally(() => this.setData({ loading: false }))
   },
 
